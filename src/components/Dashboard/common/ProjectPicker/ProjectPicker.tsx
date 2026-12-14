@@ -2,7 +2,7 @@
 
 import { Select } from "@/components/core/common/select";
 import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
-import { resolveProjectId, sortAgentOptions } from "@/utils/agent-options";
+import { resolveProjectId } from "@/utils/agent-options";
 import { UserRole } from "need4deed-sdk";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
@@ -12,15 +12,17 @@ export const PROJECT_PARAM = "project";
 
 export function useProjectParam() {
   const searchParams = useSearchParams();
-  const { agentIds, traegerId, userRole, isLoading } = useGetCurrentAgent();
+  const { readableAgentIds, organizationIds, traegerId, userRole, isLoading } = useGetCurrentAgent();
   const isAgent = userRole === UserRole.AGENT;
-  const isTraegerUser = isAgent && Boolean(traegerId);
+  const hasOrganizationMembership = organizationIds.length > 0;
+  const isTraegerUser = isAgent && readableAgentIds.length > 1 && (Boolean(traegerId) || hasOrganizationMembership);
   const projectId = resolveProjectId({
     requested: searchParams.get(PROJECT_PARAM),
-    agentIds,
+    agentIds: readableAgentIds,
     isAgent,
     isLoading,
     traegerId,
+    hasOrganizationMembership,
   });
   return { projectId, isTraegerUser };
 }
@@ -30,12 +32,10 @@ export function ProjectPicker() {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const { agentIds, currentAgents } = useGetCurrentAgent();
+  const { readableAgentOptions } = useGetCurrentAgent();
   const { projectId, isTraegerUser } = useProjectParam();
 
   if (!isTraegerUser) return null;
-
-  const options = sortAgentOptions(agentIds, currentAgents);
 
   const handleChange = (value: string) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -51,7 +51,7 @@ export function ProjectPicker() {
       <label htmlFor="project-picker">{t("dashboard.projectPicker.label")}</label>
       <Select id="project-picker" value={projectId ?? ""} onChange={(event) => handleChange(event.target.value)}>
         <option value="">{t("dashboard.projectPicker.all")}</option>
-        {options.map((option) => (
+        {readableAgentOptions.map((option) => (
           <option key={option.id} value={option.id}>
             {option.title}
           </option>

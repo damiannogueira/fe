@@ -89,7 +89,13 @@ export function Volunteers() {
   const screenType = useScreenType();
   const { t, i18n } = useTranslation();
   const { mutate: exportCsv, isPending: isExporting } = useCsvExport<ApiAgentVolunteerExportQuery>();
-  const { traegerId, agentIds: memberAgentIds, currentAgents } = useGetCurrentAgent();
+  const {
+    traegerId,
+    agentIds: memberAgentIds,
+    readableAgentIds,
+    readableAgentOptions,
+    currentAgents,
+  } = useGetCurrentAgent();
   const [numOfVols, setNumOfVols] = useState(0);
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [importTarget, setImportTarget] = useState<number>();
@@ -126,7 +132,7 @@ export function Volunteers() {
     : isMyVolunteers
       ? projectId
         ? [String(projectId)]
-        : (user?.agentMemberships ?? []).map(({ agentId }) => String(agentId))
+        : readableAgentIds.map(String)
       : [NO_OWNER_AGENT];
 
   const isStaff = user?.role === UserRole.COORDINATOR || user?.role === UserRole.ADMIN;
@@ -151,12 +157,15 @@ export function Volunteers() {
     isReady: Boolean(user),
   });
 
-  const importAgent = importTarget ?? pickedProjectId ?? memberAgentIds[0];
+  const importAgent =
+    importTarget ??
+    (pickedProjectId && memberAgentIds.includes(pickedProjectId) ? pickedProjectId : undefined) ??
+    memberAgentIds[0];
   const importAgentOptions = sortAgentOptions(memberAgentIds, currentAgents);
   const importAgentTitle = importAgentOptions.find(({ id }) => id === importAgent)?.title;
   const exportAgents = exportAgentIds(
     projectId,
-    (user?.agentMemberships ?? []).map(({ agentId }) => agentId),
+    memberAgentIds.length > 0 ? memberAgentIds : readableAgentIds,
     traegerId,
   );
   const handleExport = () => {
@@ -313,6 +322,7 @@ export function Volunteers() {
     projectId,
     traegerId,
     (agentId) =>
+      readableAgentOptions.find(({ id }) => id === agentId)?.title ||
       user?.agentMemberships?.find((membership) => membership.agentId === agentId)?.agentTitle ||
       importAgentOptions.find(({ id }) => id === agentId)?.title ||
       String(agentId),

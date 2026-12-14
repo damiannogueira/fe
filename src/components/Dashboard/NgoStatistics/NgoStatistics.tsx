@@ -50,7 +50,14 @@ export function NgoStatistics() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as Lang;
   const locale = lang === Lang.DE ? de : enUS;
-  const { agentIds, currentAgents, traegerId, userRole, isLoading: isAgentLoading } = useGetCurrentAgent();
+  const {
+    agentIds,
+    readableAgentIds,
+    currentAgents,
+    traegerId,
+    userRole,
+    isLoading: isAgentLoading,
+  } = useGetCurrentAgent();
   const { projectId, isTraegerUser } = useProjectParam();
   const [pickedNgo, setPickedNgo] = useState<number>();
   const canPickNgo = !isTraegerUser && agentIds.length > 1;
@@ -62,7 +69,8 @@ export function NgoStatistics() {
   const [showTable, setShowTable] = useState(false);
   const isRangeValid = !from || !to || startOfMonth(from) <= startOfMonth(to);
 
-  const { agentId, scope } = statisticsTarget(projectId ?? (canPickNgo ? pickedNgo : undefined), agentIds);
+  const statisticsAgentIds = agentIds.length > 0 ? agentIds : readableAgentIds;
+  const { agentId, scope } = statisticsTarget(projectId ?? (canPickNgo ? pickedNgo : undefined), statisticsAgentIds);
   const exportName = !projectId && traegerId ? `traeger-${traegerId}` : `agent-${agentId}`;
   const query: ApiAgentStatisticsQuery = { ...scope, ...toAgentStatisticsRange(from, to) };
   const { statistics, isLoading, isError, isRefetching } = useAgentStatistics(agentId, query, isRangeValid);
@@ -97,7 +105,7 @@ export function NgoStatistics() {
     <DashboardLayout>
       <PageContainer>
         <Heading2>{t(`${KEY}.title`)}</Heading2>
-        {!isAgentLoading && (!isAgent || agentIds.length === 0) ? (
+        {!isAgentLoading && (!isAgent || statisticsAgentIds.length === 0) ? (
           <Paragraph color="var(--color-grey-500)">{t(`${KEY}.noNgo`)}</Paragraph>
         ) : (
           <Container>
