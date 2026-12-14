@@ -1,22 +1,12 @@
-import { apiPathMe, apiPathOrganization, AUTH_HINT_COOKIE_NAME, cacheTTL, USER_QUERY_KEY } from "@/config/constants";
+import { apiPathMe, AUTH_HINT_COOKIE_NAME, cacheTTL, USER_QUERY_KEY } from "@/config/constants";
 import { useGetQuery } from "@/hooks";
 import { agentQueryOptions } from "@/hooks/agent-query";
+import { organizationQueryOptions } from "@/hooks/organization-query";
 import { buildReadableAgentOptions, resolveTraegerId } from "@/utils/agent-options";
 import { getCookie } from "@/utils/helpers";
 import { useQueries } from "@tanstack/react-query";
-import axios from "axios";
-import { ApiOrganizationGet, ApiUserGet, Lang } from "need4deed-sdk";
+import { ApiUserGet, Lang } from "need4deed-sdk";
 import { useParams } from "next/navigation";
-
-const organizationQueryOptions = (id: number, lang: string) => ({
-  queryKey: ["organization", String(id), lang],
-  queryFn: async () => {
-    const response = await axios.get<{ data: ApiOrganizationGet }>(`${apiPathOrganization}${id}`);
-    return response.data;
-  },
-  staleTime: cacheTTL,
-  enabled: !!id,
-});
 
 export const useGetCurrentAgent = () => {
   const { lang } = useParams<{ lang: Lang }>();
