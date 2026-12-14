@@ -2,8 +2,14 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { loadModule } from "./helpers/load-module.mjs";
 
-const { buildReadableAgentOptions, exportAgentIds, resolveProjectId, resolveTraegerId, sortAgentOptions } =
-  loadModule("src/utils/agent-options.ts");
+const {
+  buildReadableAgentOptions,
+  exportAgentIds,
+  resolveDirectTraegerId,
+  resolveProjectId,
+  resolveTraegerId,
+  sortAgentOptions,
+} = loadModule("src/utils/agent-options.ts");
 
 test("sortAgentOptions sorts by title and falls back to the id while an NGO loads", () => {
   const options = sortAgentOptions([3, 1, 2], [{ id: 1, title: "Beta" }, undefined, { id: 3, title: "Alpha" }]);
@@ -82,7 +88,22 @@ test("resolveProjectId keeps an id the Träger user belongs to", () => {
   assert.equal(resolveProjectId(base), 2);
 });
 
-test("resolveProjectId applies the URL id while the NGOs are still loading", () => {
+test("resolveDirectTraegerId only matches multiple direct memberships sharing one Träger", () => {
+  assert.equal(
+    resolveDirectTraegerId(
+      [1, 2],
+      [{ organization: { id: 9, title: "Träger T" } }, { organization: { id: 9, title: "Träger T" } }],
+    ),
+    9,
+  );
+  assert.equal(resolveDirectTraegerId([1], [{ organization: { id: 9, title: "Träger T" } }]), undefined);
+  assert.equal(
+    resolveDirectTraegerId([1, 2], [{ organization: { id: 9, title: "Träger T" } }, { organization: null }]),
+    undefined,
+  );
+});
+
+test("resolveProjectId applies the URL id while the NGOs are still loading only when already in agentIds", () => {
   assert.equal(resolveProjectId({ ...base, isLoading: true, traegerId: undefined }), 2);
   assert.equal(
     resolveProjectId({
@@ -93,7 +114,18 @@ test("resolveProjectId applies the URL id while the NGOs are still loading", () 
       traegerId: undefined,
       hasOrganizationMembership: true,
     }),
-    3,
+    undefined,
+  );
+  assert.equal(
+    resolveProjectId({
+      requested: "999",
+      agentIds: [1, 2],
+      isAgent: true,
+      isLoading: true,
+      traegerId: undefined,
+      hasOrganizationMembership: true,
+    }),
+    undefined,
   );
 });
 
@@ -133,8 +165,10 @@ test("resolveProjectId ignores foreign, missing and single-NGO ids", () => {
   assert.equal(resolveProjectId({ ...base, isAgent: false }), undefined);
 });
 
-test("exportAgentIds exports the picked project, one Träger request, or one per NGO otherwise", () => {
+test("exportAgentIds exports only direct memberships and returns empty for org-only picked projects", () => {
   assert.deepEqual(exportAgentIds(2, [1, 2], 9), [2]);
+  assert.deepEqual(exportAgentIds(3, [1], undefined), []);
+  assert.deepEqual(exportAgentIds(2, [], undefined), []);
   assert.deepEqual(exportAgentIds(undefined, [1, 2], 9), [1]);
   assert.deepEqual(exportAgentIds(undefined, [1, 2], undefined), [1, 2]);
   assert.deepEqual(exportAgentIds(undefined, [], undefined), []);

@@ -2,7 +2,7 @@ import { apiPathMe, AUTH_HINT_COOKIE_NAME, cacheTTL, USER_QUERY_KEY } from "@/co
 import { useGetQuery } from "@/hooks";
 import { agentQueryOptions } from "@/hooks/agent-query";
 import { organizationQueryOptions } from "@/hooks/organization-query";
-import { buildReadableAgentOptions, resolveTraegerId } from "@/utils/agent-options";
+import { buildReadableAgentOptions, resolveDirectTraegerId, resolveTraegerId } from "@/utils/agent-options";
 import { getCookie } from "@/utils/helpers";
 import { useQueries } from "@tanstack/react-query";
 import { ApiUserGet, Lang } from "need4deed-sdk";
@@ -43,6 +43,7 @@ export const useGetCurrentAgent = () => {
     organizations: currentOrganizations,
   });
   const readableAgentIds = readableAgentOptions.map((option) => option.id);
+  const directTraegerId = resolveDirectTraegerId(agentIds, currentAgents);
   const traegerId = resolveTraegerId({
     agentIds,
     readableAgentIds,
@@ -58,6 +59,7 @@ export const useGetCurrentAgent = () => {
     readableAgentOptions,
     isLoading: userLoading || agentQueries.some((q) => q.isLoading) || organizationQueries.some((q) => q.isLoading),
     currentAgents,
+    directTraegerId,
     traegerId,
     volunteerId,
     userRole,

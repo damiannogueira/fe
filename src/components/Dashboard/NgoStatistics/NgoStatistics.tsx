@@ -50,15 +50,8 @@ export function NgoStatistics() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language as Lang;
   const locale = lang === Lang.DE ? de : enUS;
-  const {
-    agentIds,
-    readableAgentIds,
-    currentAgents,
-    traegerId,
-    userRole,
-    isLoading: isAgentLoading,
-  } = useGetCurrentAgent();
-  const { projectId, isTraegerUser } = useProjectParam();
+  const { agentIds, currentAgents, directTraegerId, userRole, isLoading: isAgentLoading } = useGetCurrentAgent();
+  const { projectId, isTraegerUser } = useProjectParam(true);
   const [pickedNgo, setPickedNgo] = useState<number>();
   const canPickNgo = !isTraegerUser && agentIds.length > 1;
   const isAgent = userRole === UserRole.AGENT;
@@ -69,9 +62,8 @@ export function NgoStatistics() {
   const [showTable, setShowTable] = useState(false);
   const isRangeValid = !from || !to || startOfMonth(from) <= startOfMonth(to);
 
-  const statisticsAgentIds = agentIds.length > 0 ? agentIds : readableAgentIds;
-  const { agentId, scope } = statisticsTarget(projectId ?? (canPickNgo ? pickedNgo : undefined), statisticsAgentIds);
-  const exportName = !projectId && traegerId ? `traeger-${traegerId}` : `agent-${agentId}`;
+  const { agentId, scope } = statisticsTarget(projectId ?? (canPickNgo ? pickedNgo : undefined), agentIds);
+  const exportName = !projectId && directTraegerId ? `traeger-${directTraegerId}` : `agent-${agentId}`;
   const query: ApiAgentStatisticsQuery = { ...scope, ...toAgentStatisticsRange(from, to) };
   const { statistics, isLoading, isError, isRefetching } = useAgentStatistics(agentId, query, isRangeValid);
   const { mutate: exportCsv, isPending: isExporting } = useCsvExport<ApiAgentStatisticsQuery>();
@@ -105,11 +97,11 @@ export function NgoStatistics() {
     <DashboardLayout>
       <PageContainer>
         <Heading2>{t(`${KEY}.title`)}</Heading2>
-        {!isAgentLoading && (!isAgent || statisticsAgentIds.length === 0) ? (
+        {!isAgentLoading && (!isAgent || agentIds.length === 0) ? (
           <Paragraph color="var(--color-grey-500)">{t(`${KEY}.noNgo`)}</Paragraph>
         ) : (
           <Container>
-            <ProjectPicker />
+            <ProjectPicker directOnly />
             {canPickNgo && (
               <Field>
                 <FieldLabel htmlFor="ngo-statistics-ngo">{t(`${KEY}.ngo`)}</FieldLabel>

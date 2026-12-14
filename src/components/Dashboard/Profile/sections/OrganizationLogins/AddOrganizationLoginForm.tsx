@@ -106,6 +106,7 @@ export const AddOrganizationLoginForm = ({ isAdding, addErrorReason, onClearServ
             const validationError =
               (fieldState.isTouched || isSubmitted) && fieldState.error?.message ? fieldState.error.message : undefined;
             const roleError = roleServerError ?? validationError;
+            const roleErrorId = `${roleId}-error`;
 
             return (
               <>
@@ -120,6 +121,7 @@ export const AddOrganizationLoginForm = ({ isAdding, addErrorReason, onClearServ
                     field.onChange(event.target.value as AgentRoleType);
                   }}
                   aria-invalid={Boolean(roleError) || undefined}
+                  aria-describedby={roleError ? roleErrorId : undefined}
                 >
                   <option value="" disabled>
                     {t("dashboard.organizationProfile.logins.rolePlaceholder")}
@@ -130,7 +132,7 @@ export const AddOrganizationLoginForm = ({ isAdding, addErrorReason, onClearServ
                     </option>
                   ))}
                 </RoleSelect>
-                {roleError ? <ErrorMessage message={roleError} /> : null}
+                {roleError ? <ErrorMessage id={roleErrorId} message={roleError} /> : null}
               </>
             );
           }}

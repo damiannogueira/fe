@@ -90,7 +90,7 @@ export function Volunteers() {
   const { t, i18n } = useTranslation();
   const { mutate: exportCsv, isPending: isExporting } = useCsvExport<ApiAgentVolunteerExportQuery>();
   const {
-    traegerId,
+    directTraegerId,
     agentIds: memberAgentIds,
     readableAgentIds,
     readableAgentOptions,
@@ -163,11 +163,7 @@ export function Volunteers() {
     memberAgentIds[0];
   const importAgentOptions = sortAgentOptions(memberAgentIds, currentAgents);
   const importAgentTitle = importAgentOptions.find(({ id }) => id === importAgent)?.title;
-  const exportAgents = exportAgentIds(
-    projectId,
-    memberAgentIds.length > 0 ? memberAgentIds : readableAgentIds,
-    traegerId,
-  );
+  const exportAgents = exportAgentIds(projectId, memberAgentIds, directTraegerId);
   const handleExport = () => {
     const { listFilter } = buildVolunteerListFilter({
       filter: cardsFilter,
@@ -320,7 +316,7 @@ export function Volunteers() {
   const exportScope = volunteerExportScope(
     exportAgents,
     projectId,
-    traegerId,
+    directTraegerId,
     (agentId) =>
       readableAgentOptions.find(({ id }) => id === agentId)?.title ||
       user?.agentMemberships?.find((membership) => membership.agentId === agentId)?.agentTitle ||

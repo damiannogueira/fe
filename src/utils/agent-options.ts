@@ -51,6 +51,15 @@ type TraegerIdInput = {
   organizationIds: number[];
 };
 
+export function resolveDirectTraegerId(
+  agentIds: number[],
+  currentAgents: Array<Pick<ApiAgentGet, "organization"> | undefined>,
+): number | undefined {
+  const traegerIds = new Set(currentAgents.map((agent) => agent?.organization?.id ?? null));
+  const [sharedTraegerId] = traegerIds;
+  return agentIds.length > 1 && traegerIds.size === 1 && sharedTraegerId ? sharedTraegerId : undefined;
+}
+
 export function resolveTraegerId({
   agentIds,
   readableAgentIds,
@@ -66,9 +75,7 @@ export function resolveTraegerId({
 
   if (organizationIds.length > 1) return undefined;
 
-  const traegerIds = new Set(currentAgents.map((agent) => agent?.organization?.id ?? null));
-  const [sharedTraegerId] = traegerIds;
-  return agentIds.length > 1 && traegerIds.size === 1 && sharedTraegerId ? sharedTraegerId : undefined;
+  return resolveDirectTraegerId(agentIds, currentAgents);
 }
 
 type ProjectIdInput = {
@@ -90,7 +97,6 @@ export function resolveProjectId({
 }: ProjectIdInput) {
   const id = Number(requested);
   if (!isAgent || !Number.isInteger(id) || id <= 0) return undefined;
-  if (isLoading && hasOrganizationMembership) return id;
   if (agentIds.length < 2 || !agentIds.includes(id)) return undefined;
   return isLoading || traegerId || hasOrganizationMembership ? id : undefined;
 }
@@ -100,6 +106,6 @@ export function exportAgentIds(
   agentIds: number[],
   traegerId: number | undefined,
 ): number[] {
-  if (projectId) return [projectId];
+  if (projectId) return agentIds.includes(projectId) ? [projectId] : [];
   return traegerId ? agentIds.slice(0, 1) : agentIds;
 }

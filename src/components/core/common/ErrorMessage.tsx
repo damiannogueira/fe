@@ -14,14 +14,15 @@ const StyledErrorMessage = styled.div`
 `;
 
 type Props = {
+  id?: string;
   message: string;
   paddingLeft?: string;
   justifyContent?: string;
 };
 
-export function ErrorMessage({ message, paddingLeft = "0", justifyContent = "start" }: Props) {
+export function ErrorMessage({ id, message, paddingLeft = "0", justifyContent = "start" }: Props) {
   return (
-    <StyledErrorMessage style={{ paddingLeft, justifyContent }}>
+    <StyledErrorMessage id={id} style={{ paddingLeft, justifyContent }}>
       <WarningCircle size={20} weight="fill" />
       {message}
     </StyledErrorMessage>
