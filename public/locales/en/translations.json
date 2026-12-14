@@ -1771,7 +1771,7 @@
         "emptyState": "No Träger logins assigned yet.",
         "loadError": "Could not load Träger logins.",
         "remove": "Remove",
-        "removeAria": "Remove Träger access for {{name}}",
+        "removeAria": "Remove Träger access ({{role}}) for {{name}}",
         "removeConfirmTitle": "Remove Träger access?",
         "removeConfirmMessage": "Remove Träger access ({{role}}) for {{name}}? Their NGO account will not be deleted.",
         "removeSuccess": "Träger access removed successfully",

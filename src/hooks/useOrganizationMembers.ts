@@ -1,11 +1,12 @@
 import {
   AddOrganizationMemberErrorReason,
   getAddOrganizationMemberErrorReason,
+  isNotFoundError,
 } from "@/components/Dashboard/Profile/sections/OrganizationLogins/helpers";
 import { apiPathOrganizationMember, cacheTTL } from "@/config/constants";
 import { useGetQuery } from "@/hooks/useGetQuery";
-import { useMutationQuery } from "@/hooks/useMutationQuery";
-import axios from "axios";
+import { mutateData, useMutationQuery } from "@/hooks/useMutationQuery";
+import { useQueryClient } from "@tanstack/react-query";
 import {
   AgentRoleType,
   ApiOrganizationMember,
@@ -28,6 +29,7 @@ export const useOrganizationMembers = (
   organizationId: number,
   onAddError?: (reason: AddOrganizationMemberErrorReason) => void,
 ) => {
+  const queryClient = useQueryClient();
   const apiPath = apiPathOrganizationMember(organizationId);
   const queryKey = organizationMembersQueryKey(organizationId);
 
@@ -40,6 +42,7 @@ export const useOrganizationMembers = (
     apiPath,
     staleTime: cacheTTL,
     localeIndependent: true,
+    toastOnError: false,
   });
 
   const { mutate: addMember, isPending: isAdding } = useMutationQuery<
@@ -52,6 +55,9 @@ export const useOrganizationMembers = (
     queryKeyToInvalidate: queryKey,
     onErrorCallback: (error) => {
       const reason = getAddOrganizationMemberErrorReason(error);
+      if (reason === "alreadyMember") {
+        queryClient.invalidateQueries({ queryKey });
+      }
       if (!reason || !onAddError) return false;
       onAddError(reason);
       return true;
@@ -60,9 +66,15 @@ export const useOrganizationMembers = (
 
   const { mutate: removeMember, isPending: isRemoving } = useMutationQuery<RemoveOrganizationMemberInput, unknown>({
     mutationFn: ({ personId, role }) =>
-      axios.delete(`${apiPath}/${personId}`, role ? { params: { role } } : undefined).then((response) => response.data),
+      mutateData(`${apiPath}/${personId}`, "delete", undefined, role ? { role } : undefined),
     successMessage: "dashboard.organizationProfile.logins.removeSuccess",
     queryKeyToInvalidate: queryKey,
+    onErrorCallback: (error) => {
+      if (isNotFoundError(error)) {
+        queryClient.invalidateQueries({ queryKey });
+      }
+      return false;
+    },
   });
 
   return {

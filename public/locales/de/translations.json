@@ -1785,7 +1785,7 @@
         "emptyState": "Noch keine Träger-Logins zugewiesen.",
         "loadError": "Träger-Logins konnten nicht geladen werden.",
         "remove": "Entfernen",
-        "removeAria": "Träger-Zugang für {{name}} entfernen",
+        "removeAria": "Träger-Zugang ({{role}}) für {{name}} entfernen",
         "removeConfirmTitle": "Träger-Zugang entfernen?",
         "removeConfirmMessage": "Möchtest du den Träger-Zugang ({{role}}) für {{name}} entfernen? Das Einrichtungs-Konto bleibt bestehen.",
         "removeSuccess": "Träger-Zugang erfolgreich entfernt",

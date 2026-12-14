@@ -1,10 +1,9 @@
 import { EMPTY_PLACEHOLDER_VALUE } from "@/config/constants";
 import axios from "axios";
-import { AgentRoleType } from "need4deed-sdk";
 
 export type AddOrganizationMemberErrorReason = "noNgoLogin" | "alreadyMember";
 
-export const ORGANIZATION_LOGIN_ROLES = Object.values(AgentRoleType) as AgentRoleType[];
+const NO_NGO_LOGIN_MESSAGE = "Active NGO user not found for this email.";
 
 export function getAddOrganizationMemberErrorReason(error: unknown): AddOrganizationMemberErrorReason | undefined {
   if (!axios.isAxiosError(error)) return undefined;
@@ -13,7 +12,7 @@ export function getAddOrganizationMemberErrorReason(error: unknown): AddOrganiza
   const data = error.response?.data as { message?: string } | undefined;
   const message = typeof data === "object" && data !== null ? data.message : undefined;
 
-  if (status === 404 && !message?.startsWith("Organization ")) {
+  if (status === 404 && message === NO_NGO_LOGIN_MESSAGE) {
     return "noNgoLogin";
   }
 
@@ -22,6 +21,10 @@ export function getAddOrganizationMemberErrorReason(error: unknown): AddOrganiza
   }
 
   return undefined;
+}
+
+export function isNotFoundError(error: unknown): boolean {
+  return axios.isAxiosError(error) && error.response?.status === 404;
 }
 
 export function formatOrganizationLoginName(

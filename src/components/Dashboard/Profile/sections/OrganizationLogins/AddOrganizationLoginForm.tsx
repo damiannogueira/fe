@@ -3,19 +3,20 @@
 import { Button } from "@/components/core/button";
 import { FormInput } from "@/components/core/common";
 import { ErrorMessage } from "@/components/core/common/ErrorMessage";
+import { AGENT_ROLE_KEYS } from "@/config/constants";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AgentRoleType, ApiOrganizationMemberPost } from "need4deed-sdk";
 import { useId } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { useEnumTranslation } from "../ContactDetails/shared";
-import { ORGANIZATION_LOGIN_ROLES } from "./helpers";
+import { AddOrganizationMemberErrorReason } from "./helpers";
 import { createOrganizationLoginSchema, OrganizationLoginFormData } from "./organization-logins-schema";
 import { AddLoginForm, EmailInputWrapper, FieldGroup, FieldLabel, RoleSelect, SubmitButtonWrapper } from "./styles";
 
 type Props = {
   isAdding: boolean;
-  serverErrorMessage?: string;
+  addErrorReason: AddOrganizationMemberErrorReason | null;
   onClearServerError: () => void;
   onSubmitMember: (payload: ApiOrganizationMemberPost, onSuccess: () => void) => void;
 };
@@ -25,16 +26,16 @@ const EMPTY_VALUES: OrganizationLoginFormData = {
   role: "" as AgentRoleType,
 };
 
-export const AddOrganizationLoginForm = ({
-  isAdding,
-  serverErrorMessage,
-  onClearServerError,
-  onSubmitMember,
-}: Props) => {
+export const AddOrganizationLoginForm = ({ isAdding, addErrorReason, onClearServerError, onSubmitMember }: Props) => {
   const { t } = useTranslation();
   const emailId = useId();
   const roleId = useId();
-  const { toLabel } = useEnumTranslation(ORGANIZATION_LOGIN_ROLES, "dashboard.agentProfile.contactDetails.roles");
+  const { toLabel } = useEnumTranslation(AGENT_ROLE_KEYS, "dashboard.agentProfile.contactDetails.roles");
+
+  const emailServerError =
+    addErrorReason === "noNgoLogin" ? t("dashboard.organizationProfile.logins.errors.noNgoLogin") : undefined;
+  const roleServerError =
+    addErrorReason === "alreadyMember" ? t("dashboard.organizationProfile.logins.errors.alreadyMember") : undefined;
 
   const schema = createOrganizationLoginSchema(t);
   const {
@@ -72,7 +73,7 @@ export const AddOrganizationLoginForm = ({
                 (fieldState.isTouched || isSubmitted) && fieldState.error?.message
                   ? [fieldState.error.message]
                   : undefined;
-              const errors = serverErrorMessage ? [serverErrorMessage] : validationError;
+              const errors = emailServerError ? [emailServerError] : validationError;
 
               return (
                 <FormInput
@@ -80,12 +81,12 @@ export const AddOrganizationLoginForm = ({
                   name={field.name}
                   type="email"
                   autoComplete="email"
+                  disabled={isAdding}
                   placeHolder={t("dashboard.organizationProfile.logins.emailPlaceholder")}
                   value={field.value}
                   onBlur={field.onBlur}
                   onInputChange={(value) => {
-                    if (isAdding) return;
-                    if (serverErrorMessage) onClearServerError();
+                    if (addErrorReason) onClearServerError();
                     field.onChange(value);
                   }}
                   errors={errors}
@@ -101,34 +102,38 @@ export const AddOrganizationLoginForm = ({
         <Controller
           name="role"
           control={control}
-          render={({ field, fieldState }) => (
-            <>
-              <RoleSelect
-                id={roleId}
-                name={field.name}
-                value={field.value}
-                disabled={isAdding}
-                onBlur={field.onBlur}
-                onChange={(event) => {
-                  if (serverErrorMessage) onClearServerError();
-                  field.onChange(event.target.value as AgentRoleType);
-                }}
-                aria-invalid={Boolean((fieldState.isTouched || isSubmitted) && fieldState.error) || undefined}
-              >
-                <option value="" disabled>
-                  {t("dashboard.organizationProfile.logins.rolePlaceholder")}
-                </option>
-                {ORGANIZATION_LOGIN_ROLES.map((role) => (
-                  <option key={role} value={role}>
-                    {toLabel(role)}
+          render={({ field, fieldState }) => {
+            const validationError =
+              (fieldState.isTouched || isSubmitted) && fieldState.error?.message ? fieldState.error.message : undefined;
+            const roleError = roleServerError ?? validationError;
+
+            return (
+              <>
+                <RoleSelect
+                  id={roleId}
+                  name={field.name}
+                  value={field.value}
+                  disabled={isAdding}
+                  onBlur={field.onBlur}
+                  onChange={(event) => {
+                    if (addErrorReason) onClearServerError();
+                    field.onChange(event.target.value as AgentRoleType);
+                  }}
+                  aria-invalid={Boolean(roleError) || undefined}
+                >
+                  <option value="" disabled>
+                    {t("dashboard.organizationProfile.logins.rolePlaceholder")}
                   </option>
-                ))}
-              </RoleSelect>
-              {(fieldState.isTouched || isSubmitted) && fieldState.error?.message ? (
-                <ErrorMessage message={fieldState.error.message} />
-              ) : null}
-            </>
-          )}
+                  {AGENT_ROLE_KEYS.map((role) => (
+                    <option key={role} value={role}>
+                      {toLabel(role)}
+                    </option>
+                  ))}
+                </RoleSelect>
+                {roleError ? <ErrorMessage message={roleError} /> : null}
+              </>
+            );
+          }}
         />
       </FieldGroup>
 

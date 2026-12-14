@@ -13,7 +13,7 @@ import {
 import { ActionButtonWithTooltip } from "@/components/Dashboard/common/ActionButtonWithTooltip";
 import { DashboardListLoading } from "@/components/Dashboard/common/DashboardListLoading";
 import { Paragraph } from "@/components/styled/text";
-import { EMPTY_PLACEHOLDER_VALUE } from "@/config/constants";
+import { AGENT_ROLE_KEYS, EMPTY_PLACEHOLDER_VALUE } from "@/config/constants";
 import { useOrganizationMembers } from "@/hooks/useOrganizationMembers";
 import { TrashIcon } from "@phosphor-icons/react";
 import { ApiOrganizationMemberListItem, ApiOrganizationMemberPost } from "need4deed-sdk";
@@ -22,7 +22,7 @@ import { useTranslation } from "react-i18next";
 import { useEnumTranslation } from "../ContactDetails/shared";
 import { SectionEmptyState, SectionWrapper } from "../shared/styles";
 import { AddOrganizationLoginForm } from "./AddOrganizationLoginForm";
-import { AddOrganizationMemberErrorReason, formatOrganizationLoginName, ORGANIZATION_LOGIN_ROLES } from "./helpers";
+import { AddOrganizationMemberErrorReason, formatOrganizationLoginName } from "./helpers";
 import { RemoveOrganizationLoginDialog } from "./RemoveOrganizationLoginDialog";
 import { MemberTableContainer, TableScrollWrapper } from "./styles";
 
@@ -34,16 +34,12 @@ export const OrganizationLogins = ({ organizationId }: Props) => {
   const { t } = useTranslation();
   const [addErrorReason, setAddErrorReason] = useState<AddOrganizationMemberErrorReason | null>(null);
   const [memberToRemove, setMemberToRemove] = useState<ApiOrganizationMemberListItem | null>(null);
-  const { toLabel } = useEnumTranslation(ORGANIZATION_LOGIN_ROLES, "dashboard.agentProfile.contactDetails.roles");
+  const { toLabel } = useEnumTranslation(AGENT_ROLE_KEYS, "dashboard.agentProfile.contactDetails.roles");
 
   const { members, isLoading, isError, addMember, isAdding, removeMember, isRemoving } = useOrganizationMembers(
     organizationId,
     setAddErrorReason,
   );
-
-  const serverErrorMessage = addErrorReason
-    ? t(`dashboard.organizationProfile.logins.errors.${addErrorReason}`)
-    : undefined;
 
   const handleSubmitMember = (payload: ApiOrganizationMemberPost, onSuccess: () => void) => {
     addMember(payload, {
@@ -68,7 +64,7 @@ export const OrganizationLogins = ({ organizationId }: Props) => {
 
       <AddOrganizationLoginForm
         isAdding={isAdding}
-        serverErrorMessage={serverErrorMessage}
+        addErrorReason={addErrorReason}
         onClearServerError={() => setAddErrorReason(null)}
         onSubmitMember={handleSubmitMember}
       />
@@ -115,7 +111,10 @@ export const OrganizationLogins = ({ organizationId }: Props) => {
                       <ActionCell>
                         <ActionButtonWithTooltip
                           tooltipText={t("dashboard.organizationProfile.logins.remove")}
-                          ariaLabel={t("dashboard.organizationProfile.logins.removeAria", { name: confirmName })}
+                          ariaLabel={t("dashboard.organizationProfile.logins.removeAria", {
+                            name: confirmName,
+                            role: roleLabel,
+                          })}
                           disabled={isRemoving}
                           onClick={() => setMemberToRemove(member)}
                         >

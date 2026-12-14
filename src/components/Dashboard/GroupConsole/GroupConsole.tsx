@@ -8,7 +8,7 @@ import { useEnumTranslation } from "@/components/Dashboard/Profile/sections/Cont
 import { PageContainer } from "@/components/Dashboard/Profile/styles";
 import { DashboardLayout } from "@/components/Layout";
 import { Heading2, Heading4, Paragraph } from "@/components/styled/text";
-import { AgentRoles, apiPathAgent, apiPathAgentMembership } from "@/config/constants";
+import { AGENT_ROLE_KEYS, apiPathAgent, apiPathAgentMembership } from "@/config/constants";
 import { ROUTES } from "@/constants/routes";
 import { useMutationQuery } from "@/hooks";
 import { MEMBERSHIPS_ACTIVE_KEY, useActiveMemberships, useAgentTitles } from "@/hooks/use-group-members";
@@ -29,7 +29,6 @@ import { Field, FieldLabel, Select } from "../Home/Statistics/styles";
 import { AgentCard, AgentHeader, Links, MemberList, MemberRow, MemberMeta, Section } from "./styles";
 
 const KEY = "dashboard.groupConsole";
-const ROLE_KEYS = Object.values(AgentRoles) as AgentRoleType[];
 
 type RoleChange = { membership: ApiAgentMembership; role: AgentRoleType };
 
@@ -40,7 +39,7 @@ export function GroupConsole() {
   const groups = managedGroups(user);
   const [pickedGroupId, setPickedGroupId] = useState<number>();
   const group = groups.find(({ groupId }) => groupId === pickedGroupId) ?? groups[0];
-  const { toLabel } = useEnumTranslation(ROLE_KEYS, "dashboard.agentProfile.contactDetails.roles");
+  const { toLabel } = useEnumTranslation(AGENT_ROLE_KEYS, "dashboard.agentProfile.contactDetails.roles");
   const [removing, setRemoving] = useState<ApiAgentMembership>();
   const [pendingRoles, setPendingRoles] = useState<Record<number, AgentRoleType>>({});
 

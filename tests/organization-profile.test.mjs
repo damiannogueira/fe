@@ -178,7 +178,7 @@ test("organization login schema requires valid email and valid AgentRoleType", (
   assert.equal(schema.safeParse({ email: "anna@traeger.de", role: "invalid-role" }).success, false);
 });
 
-test("getAddOrganizationMemberErrorReason maps missing NGO login and duplicate member errors", () => {
+test("getAddOrganizationMemberErrorReason maps only exact missing NGO login 404 and duplicate member 409", () => {
   const makeAxiosError = (status, message) => ({
     isAxiosError: true,
     response: { status, data: message ? { message } : {} },
@@ -196,6 +196,13 @@ test("getAddOrganizationMemberErrorReason maps missing NGO login and duplicate m
   );
   assert.equal(
     loginsHelpersModule.getAddOrganizationMemberErrorReason(
+      makeAxiosError(404, "Route POST:/organization/5/member not found"),
+    ),
+    undefined,
+  );
+  assert.equal(loginsHelpersModule.getAddOrganizationMemberErrorReason(makeAxiosError(404)), undefined);
+  assert.equal(
+    loginsHelpersModule.getAddOrganizationMemberErrorReason(
       makeAxiosError(409, "Person (id:2) is already a member of organization (id:5) with role manager."),
     ),
     "alreadyMember",
@@ -205,6 +212,12 @@ test("getAddOrganizationMemberErrorReason maps missing NGO login and duplicate m
     undefined,
   );
   assert.equal(loginsHelpersModule.getAddOrganizationMemberErrorReason(new Error("network")), undefined);
+});
+
+test("isNotFoundError identifies 404 Axios errors only", () => {
+  assert.equal(loginsHelpersModule.isNotFoundError({ isAxiosError: true, response: { status: 404 } }), true);
+  assert.equal(loginsHelpersModule.isNotFoundError({ isAxiosError: true, response: { status: 409 } }), false);
+  assert.equal(loginsHelpersModule.isNotFoundError(new Error("404")), false);
 });
 
 test("formatOrganizationLoginName combines name parts and falls back to placeholder or custom fallback", () => {

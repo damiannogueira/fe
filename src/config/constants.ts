@@ -1,6 +1,7 @@
 import { EntityType } from "@/components/Dashboard/Profile/types";
-import { Endpoint, EntityTableName, Lang } from "need4deed-sdk";
+import { AgentRoleType, Endpoint, EntityTableName, Lang } from "need4deed-sdk";
 export { AgentRoleType as AgentRoles } from "need4deed-sdk";
+export const AGENT_ROLE_KEYS = Object.values(AgentRoleType) as AgentRoleType[];
 export const tokenKey = "token";
 
 type DistrictMapEntity = EntityTableName.AGENT | EntityTableName.OPPORTUNITY | EntityTableName.VOLUNTEER;
