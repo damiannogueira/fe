@@ -33,6 +33,8 @@ export const apiPathUserContact = `${apiPathUser}/contact`;
 export const apiPathMe = `/${apiPrefix}/user/me`;
 export const apiPathPerson = `/${apiPrefix}/person/`;
 export const apiPathOrganization = `/${apiPrefix}/organization/`;
+export const apiPathOrganizationMember = (organizationId: number | string) =>
+  `${apiPathOrganization}${organizationId}/member`;
 export const apiPathRequestPasswordReset = `/${apiPrefix}/auth/request-reset`;
 export const apiPathPasswordReset = `/${apiPrefix}/auth/password-reset`;
 export const apiPathTrustedDomain = `/${apiPrefix}/trusted-domain`;
