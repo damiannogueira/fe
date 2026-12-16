@@ -1,6 +1,8 @@
 import { ArrowsButtonContainer } from "@/components/styled/container";
+import { useTranslation } from "react-i18next";
 import CircleArrow from "../../svg/CircleArrow";
 import { colorMap } from "../../svg/utils";
+import { ControlButton } from "./styles";
 
 interface Props {
   currentIndex: number;
@@ -10,22 +12,28 @@ interface Props {
 }
 
 export function ArrowButtons({ currentIndex, setCurrentIndex, lastIndex, color }: Props) {
-  const firstIndex = 0;
+  const { t } = useTranslation();
+  const atStart = currentIndex <= 0;
+  const atEnd = currentIndex >= lastIndex;
 
   return (
     <ArrowsButtonContainer id="arrows-button-container">
-      <CircleArrow
-        direction="left"
-        color={color}
-        isFilled={currentIndex !== firstIndex}
-        onClick={currentIndex !== firstIndex ? () => setCurrentIndex(currentIndex - 1) : undefined}
-      />
-      <CircleArrow
-        direction="right"
-        color={color}
-        isFilled={currentIndex !== lastIndex}
-        onClick={currentIndex !== lastIndex ? () => setCurrentIndex(currentIndex + 1) : undefined}
-      />
+      <ControlButton
+        type="button"
+        aria-label={t("common.pagination.previousPage")}
+        disabled={atStart}
+        onClick={() => setCurrentIndex(currentIndex - 1)}
+      >
+        <CircleArrow direction="left" color={color} isFilled={!atStart} aria-hidden="true" focusable="false" />
+      </ControlButton>
+      <ControlButton
+        type="button"
+        aria-label={t("common.pagination.nextPage")}
+        disabled={atEnd}
+        onClick={() => setCurrentIndex(currentIndex + 1)}
+      >
+        <CircleArrow direction="right" color={color} isFilled={!atEnd} aria-hidden="true" focusable="false" />
+      </ControlButton>
     </ArrowsButtonContainer>
   );
 }
