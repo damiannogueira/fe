@@ -40,6 +40,7 @@ export function PaginatedCards({
   const lastPage = Math.max(0, totalPages - 1);
   const clampPage = (page: number) => Math.max(0, Math.min(page, lastPage));
   const currentPage = clampPage(storedPage);
+  // Persist the clamped page so resizing cannot restore an obsolete page.
   if (storedPage !== currentPage) {
     setStoredPage(currentPage);
   }

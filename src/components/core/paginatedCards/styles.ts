@@ -10,7 +10,7 @@ export const ControlButton = styled.button`
   border-radius: 50%;
   cursor: pointer;
 
-  &:disabled {
+  &[aria-disabled="true"] {
     cursor: default;
   }
 

@@ -158,10 +158,28 @@ for (const [lang, [previous, next, pageTwo]] of Object.entries({
     assert.ok(html.includes(`aria-label="${previous}"`));
     assert.ok(html.includes(`aria-label="${next}"`));
     assert.equal((html.match(/<svg[^>]*aria-hidden="true"[^>]*focusable="false"/g) ?? []).length, 2);
-    assert.equal(arrows(0).props.children[0].props.disabled, true);
-    assert.equal(arrows(2).props.children[1].props.disabled, true);
-    assert.equal(left.props.disabled, false);
-    assert.equal(right.props.disabled, false);
+    const expectedStates = [
+      [true, false],
+      [false, false],
+      [false, true],
+    ];
+    for (const [index, expected] of expectedStates.entries()) {
+      const buttons = arrows(index).props.children;
+      assert.deepEqual(
+        buttons.map((button) => button.props["aria-disabled"]),
+        expected,
+      );
+      assert.doesNotMatch(renderToStaticMarkup(arrows(index)), /\sdisabled(?=[\s=>])/);
+    }
+    const [firstPrevious] = arrows(0).props.children;
+    const [, lastNext] = arrows(2).props.children;
+    firstPrevious.props.onClick();
+    assert.deepEqual(destinations, []);
+    lastNext.props.onClick();
+    assert.deepEqual(destinations, []);
+    firstPrevious.props.onClick();
+    lastNext.props.onClick();
+    assert.deepEqual(destinations, []);
     left.props.onClick();
     right.props.onClick();
     const dots = PaginationIndicators({

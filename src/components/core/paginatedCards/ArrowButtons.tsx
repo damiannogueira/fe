@@ -21,16 +21,20 @@ export function ArrowButtons({ currentIndex, setCurrentIndex, lastIndex, color }
       <ControlButton
         type="button"
         aria-label={t("common.pagination.previousPage")}
-        disabled={atStart}
-        onClick={() => setCurrentIndex(currentIndex - 1)}
+        aria-disabled={atStart}
+        onClick={() => {
+          if (!atStart) setCurrentIndex(currentIndex - 1);
+        }}
       >
         <CircleArrow direction="left" color={color} isFilled={!atStart} aria-hidden="true" focusable="false" />
       </ControlButton>
       <ControlButton
         type="button"
         aria-label={t("common.pagination.nextPage")}
-        disabled={atEnd}
-        onClick={() => setCurrentIndex(currentIndex + 1)}
+        aria-disabled={atEnd}
+        onClick={() => {
+          if (!atEnd) setCurrentIndex(currentIndex + 1);
+        }}
       >
         <CircleArrow direction="right" color={color} isFilled={!atEnd} aria-hidden="true" focusable="false" />
       </ControlButton>
