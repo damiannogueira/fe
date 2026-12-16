@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { Lang, ORGANIZATION_ABOUT_MAX_LENGTH } from "need4deed-sdk";
+import { AgentRoleType, Lang, ORGANIZATION_ABOUT_MAX_LENGTH } from "need4deed-sdk";
 import { loadModule } from "./helpers/load-module.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -14,6 +14,10 @@ const detailsSchemaModule = loadModule(
 const contactSchemaModule = loadModule(
   "src/components/Dashboard/Profile/sections/ContactDetails/organization/organizationContactDetailsSchema.ts",
 );
+const loginsSchemaModule = loadModule(
+  "src/components/Dashboard/Profile/sections/OrganizationLogins/organization-logins-schema.ts",
+);
+const loginsHelpersModule = loadModule("src/components/Dashboard/Profile/sections/OrganizationLogins/helpers.ts");
 
 const t = (key) => key;
 
@@ -161,4 +165,65 @@ test("organizationProfile translation keys match across en and de", () => {
     collectKeys(en.dashboard.organizationProfile).sort(),
     collectKeys(de.dashboard.organizationProfile).sort(),
   );
+});
+
+test("organization login schema requires valid email and valid AgentRoleType", () => {
+  const schema = loginsSchemaModule.createOrganizationLoginSchema(t);
+
+  assert.equal(schema.safeParse({ email: "anna@traeger.de", role: AgentRoleType.MANAGER }).success, true);
+  assert.equal(schema.safeParse({ email: "  anna@traeger.de  ", role: AgentRoleType.SOCIAL_WORKER }).success, true);
+  assert.equal(schema.safeParse({ email: "", role: AgentRoleType.MANAGER }).success, false);
+  assert.equal(schema.safeParse({ email: "not-an-email", role: AgentRoleType.MANAGER }).success, false);
+  assert.equal(schema.safeParse({ email: "anna@traeger.de", role: "" }).success, false);
+  assert.equal(schema.safeParse({ email: "anna@traeger.de", role: "invalid-role" }).success, false);
+});
+
+test("getAddOrganizationMemberErrorReason maps only exact missing NGO login 404 and duplicate member 409", () => {
+  const makeAxiosError = (status, message) => ({
+    isAxiosError: true,
+    response: { status, data: message ? { message } : {} },
+  });
+
+  assert.equal(
+    loginsHelpersModule.getAddOrganizationMemberErrorReason(
+      makeAxiosError(404, "Active NGO user not found for this email."),
+    ),
+    "noNgoLogin",
+  );
+  assert.equal(
+    loginsHelpersModule.getAddOrganizationMemberErrorReason(makeAxiosError(404, "Organization (id:5) not found.")),
+    undefined,
+  );
+  assert.equal(
+    loginsHelpersModule.getAddOrganizationMemberErrorReason(
+      makeAxiosError(404, "Route POST:/organization/5/member not found"),
+    ),
+    undefined,
+  );
+  assert.equal(loginsHelpersModule.getAddOrganizationMemberErrorReason(makeAxiosError(404)), undefined);
+  assert.equal(
+    loginsHelpersModule.getAddOrganizationMemberErrorReason(
+      makeAxiosError(409, "Person (id:2) is already a member of organization (id:5) with role manager."),
+    ),
+    "alreadyMember",
+  );
+  assert.equal(
+    loginsHelpersModule.getAddOrganizationMemberErrorReason(makeAxiosError(500, "Internal error")),
+    undefined,
+  );
+  assert.equal(loginsHelpersModule.getAddOrganizationMemberErrorReason(new Error("network")), undefined);
+});
+
+test("isNotFoundError identifies 404 Axios errors only", () => {
+  assert.equal(loginsHelpersModule.isNotFoundError({ isAxiosError: true, response: { status: 404 } }), true);
+  assert.equal(loginsHelpersModule.isNotFoundError({ isAxiosError: true, response: { status: 409 } }), false);
+  assert.equal(loginsHelpersModule.isNotFoundError(new Error("404")), false);
+});
+
+test("formatOrganizationLoginName combines name parts and falls back to placeholder or custom fallback", () => {
+  assert.equal(loginsHelpersModule.formatOrganizationLoginName("Anna", "Meyer"), "Anna Meyer");
+  assert.equal(loginsHelpersModule.formatOrganizationLoginName("  Anna ", null), "Anna");
+  assert.equal(loginsHelpersModule.formatOrganizationLoginName("", "   "), "–");
+  assert.equal(loginsHelpersModule.formatOrganizationLoginName("", null, "anna@traeger.de"), "anna@traeger.de");
+  assert.equal(loginsHelpersModule.formatOrganizationLoginName("", null, ""), "–");
 });

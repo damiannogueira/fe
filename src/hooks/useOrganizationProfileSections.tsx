@@ -2,6 +2,7 @@ import { SectionCardProps } from "@/components/Dashboard/Profile/common/SectionC
 import { ContactDetails } from "@/components/Dashboard/Profile/sections/ContactDetails";
 import { OrganizationAgents } from "@/components/Dashboard/Profile/sections/OrganizationAgents";
 import { OrganizationDetails } from "@/components/Dashboard/Profile/sections/OrganizationDetails";
+import { OrganizationLogins } from "@/components/Dashboard/Profile/sections/OrganizationLogins";
 import { ProfileHeader } from "@/components/Dashboard/Profile/sections/ProfileHeader";
 import { EditableSectionRef } from "@/components/Dashboard/Profile/sections/shared/types";
 import { IconName } from "@/components/Dashboard/Profile/types/types";
@@ -12,7 +13,7 @@ import { useAuth } from "./useAuth";
 
 export const useOrganizationProfileSections = (organization: ApiOrganizationGet | undefined) => {
   const { t } = useTranslation();
-  const { isAuthorized } = useAuth();
+  const { isAdmin, isAuthorized } = useAuth();
 
   const contactDetailsRef = useRef<EditableSectionRef>(null);
   const organizationDetailsRef = useRef<EditableSectionRef>(null);
@@ -65,6 +66,15 @@ export const useOrganizationProfileSections = (organization: ApiOrganizationGet 
       title: `${t("dashboard.organizationProfile.agents.title")} • ${agents.length}`,
       subComponent: <OrganizationAgents agents={agents} />,
     },
+    ...(isAdmin
+      ? [
+          {
+            iconName: IconName.UserCheck,
+            title: t("dashboard.organizationProfile.logins.title"),
+            subComponent: <OrganizationLogins organizationId={organization.id} />,
+          },
+        ]
+      : []),
   ];
 
   return {

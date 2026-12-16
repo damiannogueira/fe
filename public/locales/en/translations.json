@@ -1753,6 +1753,35 @@
       "agents": {
         "title": "NGOs",
         "emptyState": "No NGOs linked to this Träger yet."
+      },
+      "logins": {
+        "title": "Träger logins",
+        "helper": "Link an existing NGO login to give this person read access to all NGOs of this Träger.",
+        "emailLabel": "E-mail",
+        "emailPlaceholder": "Enter NGO login e-mail",
+        "roleLabel": "Role",
+        "rolePlaceholder": "Select role",
+        "add": "Add",
+        "addSuccess": "Träger access granted successfully",
+        "columns": {
+          "name": "Name",
+          "email": "E-mail",
+          "role": "Role"
+        },
+        "emptyState": "No Träger logins assigned yet.",
+        "loadError": "Could not load Träger logins.",
+        "remove": "Remove",
+        "removeAria": "Remove Träger access ({{role}}) for {{name}}",
+        "removeConfirmTitle": "Remove Träger access?",
+        "removeConfirmMessage": "Remove Träger access ({{role}}) for {{name}}? Their NGO account will not be deleted.",
+        "removeSuccess": "Träger access removed successfully",
+        "errors": {
+          "emailRequired": "E-mail is required",
+          "emailInvalid": "Please enter a valid e-mail address",
+          "roleRequired": "Role is required",
+          "noNgoLogin": "No NGO login with this email",
+          "alreadyMember": "This person already has Träger access with this role"
+        }
       }
     },
     "opportunityProfile": {

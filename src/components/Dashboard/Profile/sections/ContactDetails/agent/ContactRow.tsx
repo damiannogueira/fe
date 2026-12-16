@@ -1,5 +1,5 @@
 import Button from "@/components/core/button/Button/Button";
-import { AgentRoles } from "@/config/constants";
+import { AGENT_ROLE_KEYS } from "@/config/constants";
 import { useUpdateAgentContactMembership } from "@/hooks/useUpdateAgentContactMembership";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { PencilSimple } from "@phosphor-icons/react";
@@ -21,8 +21,6 @@ type Props = {
   contact: ApiAgentMembership;
 };
 
-const roleKeys = Object.values(AgentRoles);
-
 function toDefaultValues(contact: ApiAgentMembership): ContactFormData {
   return {
     firstName: contact.person.firstName ?? "",
@@ -38,7 +36,10 @@ export const ContactRow = ({ agentId, contact }: Props) => {
   const { t } = useTranslation();
   const [isEditing, setIsEditing] = useState(false);
   const { mutate: updateContact, isPending } = useUpdateAgentContactMembership(agentId, contact.id);
-  const { options, toLabel, toKey } = useEnumTranslation(roleKeys, "dashboard.agentProfile.contactDetails.roles");
+  const { options, toLabel, toKey } = useEnumTranslation(
+    AGENT_ROLE_KEYS,
+    "dashboard.agentProfile.contactDetails.roles",
+  );
   const [openDeleteDialog, setOpenDeleteDialog] = useState(false);
   const { mutate: deleteContact, isPending: isDeleting } = useDeleteAgentContactMembership(agentId, contact.id);
   const { isAuthorized } = useAuth();
