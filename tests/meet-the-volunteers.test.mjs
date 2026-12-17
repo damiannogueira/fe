@@ -15,12 +15,27 @@ test("reel records match the supplied order and spelling", () => {
       ["DaiuqkiNZbT", "Margrét"],
       ["DZJ6R1XNrck", "Dana"],
       ["DX9Jrd-tCFW", "Alena"],
-      ["DV-5W1KjdYu", "Ndiabel"],
       ["DUSrEe6De2f", "Ricardo"],
-      ["DTKPoI0COti", "Iryna"],
       ["DSCcxPFDfJ3", "Anna"],
+      ["DQoBnrRCBTj", "Hesham"],
+      ["DOFwBhfDRQv", "Manar"],
     ],
   );
+});
+
+const expectedCoverFiles = ["alex", "margret", "dana", "alena", "ricardo", "anna", "hesham", "manar"];
+const expectedCoverPaths = expectedCoverFiles.map((name) => "/images/meet-the-volunteers/" + name + ".webp");
+
+test("all eight reels have the expected local WebP covers", () => {
+  assert.deepEqual(
+    REELS.map(({ cover }) => cover),
+    expectedCoverPaths,
+  );
+  for (const cover of expectedCoverPaths) {
+    const image = readFileSync(new URL(`../public${cover}`, import.meta.url));
+    assert.equal(image.toString("ascii", 0, 4), "RIFF");
+    assert.equal(image.toString("ascii", 8, 12), "WEBP");
+  }
 });
 
 const expected = {
@@ -68,7 +83,14 @@ for (const [lang, strings] of Object.entries(expected)) {
       carousel.props.cards.map(({ key }) => key),
       REELS.map(({ id }) => id),
     );
-    const active = [false, false];
+    assert.deepEqual(
+      carousel.props.cards.map(({ props }) => props.cover),
+      expectedCoverPaths,
+    );
+    assert.deepEqual(carousel.props.cardsPerPageMap, { mobile: 1, tablet: 2, desktop: 3 });
+    const fallbackReel = { id: "fallback-test", firstName: "Fallback" };
+    const cards = [...REELS, fallbackReel];
+    const active = cards.map(() => false);
     let cardIndex;
     const { ReelCard } = loadModule(sectionPath + "ReelCard.tsx", {
       "@phosphor-icons/react": { PlayCircleIcon: "svg" },
@@ -80,20 +102,49 @@ for (const [lang, strings] of Object.entries(expected)) {
         },
       },
       "react-i18next": translation,
-      "./styles": { ReelViewport: "div", ReelFrame: "iframe", ReelPlaceholder: "button" },
+      "./styles": {
+        ReelViewport: "div",
+        ReelFrame: "iframe",
+        ReelPlaceholder: "button",
+        ReelCover: "img",
+        ReelCoverCaption: "span",
+        ReelCoverPlayIcon: "span",
+      },
     });
     const render = (index) => {
       cardIndex = index;
-      return ReelCard(REELS[index]).props.children;
+      return ReelCard(cards[index]).props.children;
     };
 
-    const placeholder = render(0);
-    assert.equal(placeholder.type, "button");
-    assert.equal(placeholder.props["aria-label"], strings.load.replace("{{firstName}}", "Alex"));
-    assert.equal(placeholder.props.children[2].props.children, strings.notice);
-    assert.equal(render(1).type, "button");
+    cards.forEach(({ firstName }, index) => {
+      const placeholder = render(index);
+      assert.equal(placeholder.type, "button");
+      assert.equal(placeholder.props.type, "button");
+      assert.equal(placeholder.props["aria-label"], strings.load.replace("{{firstName}}", firstName));
+      const children = placeholder.props.children.props.children;
+      let name, icon, notice;
+      if (expectedCoverPaths[index]) {
+        const [cover, play, caption] = children;
+        assert.equal(cover.type, "img");
+        assert.equal(cover.props.src, expectedCoverPaths[index]);
+        assert.equal(cover.props.alt, "");
+        assert.equal(play.type, "span");
+        assert.equal(caption.type, "span");
+        icon = play.props.children;
+        [name, notice] = caption.props.children;
+      } else {
+        [name, icon, notice] = children;
+      }
+      assert.equal(name.type, "strong");
+      assert.equal(icon.type, "svg");
+      assert.equal(notice.type, "span");
+      assert.equal(name.props.children, firstName);
+      assert.equal(icon.props["aria-hidden"], "true");
+      assert.equal(notice.props.id, placeholder.props["aria-describedby"]);
+      assert.equal(notice.props.children, strings.notice);
+    });
 
-    placeholder.props.onClick();
+    render(0).props.onClick();
     const iframe = render(0);
     assert.equal(iframe.type, "iframe");
     assert.equal(iframe.props.src, "https://www.instagram.com/reel/DdoY8XGNiR-/embed/");

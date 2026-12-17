@@ -3,18 +3,22 @@
 import { PlayCircleIcon } from "@phosphor-icons/react";
 import { useId, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ReelFrame, ReelPlaceholder, ReelViewport } from "./styles";
+import { ReelCover, ReelCoverCaption, ReelCoverPlayIcon, ReelFrame, ReelPlaceholder, ReelViewport } from "./styles";
 
-type Props = { id: string; firstName: string };
+type Props = { id: string; firstName: string; cover?: string };
 
 function focusFrame(frame: HTMLIFrameElement | null) {
   frame?.focus();
 }
 
-export function ReelCard({ id, firstName }: Props) {
+export function ReelCard({ id, firstName, cover }: Props) {
   const { t } = useTranslation();
   const noticeId = useId();
   const [isActive, setIsActive] = useState(false);
+
+  const name = <strong>{firstName}</strong>;
+  const playIcon = <PlayCircleIcon size={48} aria-hidden="true" />;
+  const notice = <span id={noticeId}>{t("website.meetTheVolunteers.notice")}</span>;
 
   return (
     <ReelViewport>
@@ -31,9 +35,22 @@ export function ReelCard({ id, firstName }: Props) {
           aria-describedby={noticeId}
           onClick={() => setIsActive(true)}
         >
-          <strong>{firstName}</strong>
-          <PlayCircleIcon size={48} aria-hidden="true" />
-          <span id={noticeId}>{t("website.meetTheVolunteers.notice")}</span>
+          {cover ? (
+            <>
+              <ReelCover src={cover} alt="" fill unoptimized />
+              <ReelCoverPlayIcon>{playIcon}</ReelCoverPlayIcon>
+              <ReelCoverCaption>
+                {name}
+                {notice}
+              </ReelCoverCaption>
+            </>
+          ) : (
+            <>
+              {name}
+              {playIcon}
+              {notice}
+            </>
+          )}
         </ReelPlaceholder>
       )}
     </ReelViewport>
