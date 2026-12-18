@@ -22,7 +22,11 @@ export function OpportunityReadOnlyTableRow({ opportunity, isLast, districtsList
   const { t, i18n } = useTranslation();
   const { id, title, volunteerType, district, languages } = opportunity;
   const matchStatus = getMatchStatusDisplay(opportunity.statusMatch, opportunity.noMatchFound);
-  const displayLanguages = formatLanguagesByPurpose(languages, LangPurpose.GENERAL, t);
+  const displayLanguages = formatLanguagesByPurpose(
+    languages,
+    [LangPurpose.GENERAL, LangPurpose.RECIPIENT, LangPurpose.TRANSLATION],
+    t,
+  );
   const districtTitle = getDistrictTitle(district, districtsList);
   const districtText =
     formatLocation(opportunity.postcode, districtTitle ? abbreviateDistrict(districtTitle) : null) || "—";
