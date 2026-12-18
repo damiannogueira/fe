@@ -52,13 +52,8 @@ export function OpportunityCard({ opportunity, volunteerId, activitiesList, dist
   };
 
   const matchStatus = getMatchStatusDisplay(statusMatch, noMatchFound);
-  const mainCommunication = formatLanguagesByPurpose(languages, LangPurpose.GENERAL, t, false);
-  const recipientLanguage = formatLanguagesByPurpose(
-    languages,
-    [LangPurpose.RECIPIENT, LangPurpose.TRANSLATION],
-    t,
-    false,
-  );
+  const mainCommunication = formatLanguagesByPurpose(languages, LangPurpose.GENERAL, t);
+  const recipientLanguage = formatLanguagesByPurpose(languages, [LangPurpose.RECIPIENT, LangPurpose.TRANSLATION], t);
   const activityTitles = getActivityTitles(activities, activitiesList);
   const districtTitle = getDistrictTitle(district, districtsList);
   const location = formatLocation(opportunity.postcode, districtTitle);

@@ -4,7 +4,6 @@ import sdk from "need4deed-sdk";
 import { loadModule } from "./helpers/load-module.mjs";
 
 const { LangPurpose } = sdk;
-const { EMPTY_PLACEHOLDER_VALUE } = loadModule("src/config/constants.ts");
 const { formatLanguagesByPurpose } = loadModule(
   "src/components/Dashboard/Profile/sections/OpportunityDetails/formatters.ts",
 );
@@ -56,14 +55,11 @@ test("deduplicates languages by id across matching purposes", () => {
   );
 });
 
-test("returns EMPTY_PLACEHOLDER_VALUE when no languages match or the list is empty", () => {
+test("returns an empty string when no languages match or the list is empty", () => {
   const languages = [{ id: 1, title: "German", purpose: LangPurpose.GENERAL }];
 
-  assert.equal(
-    formatLanguagesByPurpose(languages, [LangPurpose.RECIPIENT, LangPurpose.TRANSLATION], identityT, true),
-    EMPTY_PLACEHOLDER_VALUE,
-  );
-  assert.equal(formatLanguagesByPurpose([], LangPurpose.GENERAL, identityT, true), EMPTY_PLACEHOLDER_VALUE);
+  assert.equal(formatLanguagesByPurpose(languages, [LangPurpose.RECIPIENT, LangPurpose.TRANSLATION], identityT), "");
+  assert.equal(formatLanguagesByPurpose([], LangPurpose.GENERAL, identityT), "");
 });
 
 test("translates matching languageNames keys and falls back to the raw title", () => {
