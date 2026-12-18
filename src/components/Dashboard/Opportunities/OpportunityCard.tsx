@@ -7,7 +7,7 @@ import { Paragraph } from "@/components/styled/text";
 import CardDetail from "../Volunteers/CardDetail";
 import { CardParagraph } from "../Volunteers/VolunteerCard";
 import { IconName } from "../Volunteers/icon";
-import { formatAccompanyingDate, getActivityTitles, getDistrictTitle, getLanguagesByPurpose } from "./helpers";
+import { formatAccompanyingDate, getActivityTitles, getDistrictTitle } from "./helpers";
 import {
   getMatchStatusDisplay,
   matchStatusColorMap,
@@ -19,6 +19,7 @@ import {
 import { formatLocation } from "@/utils/helpers";
 import { formatAvailability } from "../Profile/sections/VolunteerProfile/formatters";
 import { Card, LanguageRow, StatusDiv, StatusTagsDiv, TagDiv, TitleParagraph } from "./styles";
+import { formatLanguagesByPurpose } from "../Profile/sections/OpportunityDetails/formatters";
 
 type Props = {
   opportunity: ApiVolunteerOpportunityGetList;
@@ -51,8 +52,8 @@ export function OpportunityCard({ opportunity, volunteerId, activitiesList, dist
   };
 
   const matchStatus = getMatchStatusDisplay(statusMatch, noMatchFound);
-  const mainCommunication = getLanguagesByPurpose(languages, LangPurpose.GENERAL);
-  const recipientLanguage = getLanguagesByPurpose(languages, LangPurpose.RECIPIENT);
+  const mainCommunication = formatLanguagesByPurpose(languages, LangPurpose.GENERAL, t);
+  const recipientLanguage = formatLanguagesByPurpose(languages, [LangPurpose.RECIPIENT, LangPurpose.TRANSLATION], t);
   const activityTitles = getActivityTitles(activities, activitiesList);
   const districtTitle = getDistrictTitle(district, districtsList);
   const location = formatLocation(opportunity.postcode, districtTitle);

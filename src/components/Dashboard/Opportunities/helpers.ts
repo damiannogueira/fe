@@ -121,7 +121,7 @@ export function getOpportunityDisplayLanguages(languages: ApiLanguage[] | undefi
 
   return Array.from(
     new Set(
-      [LangPurpose.RECIPIENT, LangPurpose.GENERAL].flatMap((purpose) =>
+      [LangPurpose.RECIPIENT, LangPurpose.TRANSLATION, LangPurpose.GENERAL].flatMap((purpose) =>
         languages.filter((language) => language.purpose === purpose).map((language) => language.title),
       ),
     ),
