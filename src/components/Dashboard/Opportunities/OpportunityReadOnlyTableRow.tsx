@@ -26,6 +26,7 @@ export function OpportunityReadOnlyTableRow({ opportunity, isLast, districtsList
     languages,
     [LangPurpose.GENERAL, LangPurpose.RECIPIENT, LangPurpose.TRANSLATION],
     t,
+    false,
   );
   const districtTitle = getDistrictTitle(district, districtsList);
   const districtText =

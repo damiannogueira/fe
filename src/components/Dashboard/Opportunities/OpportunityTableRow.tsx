@@ -55,6 +55,7 @@ export function OpportunityTableRow({ opportunity, isLast, districtsList, volunt
     languages,
     [LangPurpose.GENERAL, LangPurpose.RECIPIENT, LangPurpose.TRANSLATION],
     t,
+    false,
   );
   const matchStatus = getMatchStatusDisplay(statusMatch, noMatchFound);
   const isMatched = matchStatus === OpportunityMatchStatusType.MATCHED;

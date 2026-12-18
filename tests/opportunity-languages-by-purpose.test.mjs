@@ -60,10 +60,10 @@ test("returns EMPTY_PLACEHOLDER_VALUE when no languages match or the list is emp
   const languages = [{ id: 1, title: "German", purpose: LangPurpose.GENERAL }];
 
   assert.equal(
-    formatLanguagesByPurpose(languages, [LangPurpose.RECIPIENT, LangPurpose.TRANSLATION], identityT),
+    formatLanguagesByPurpose(languages, [LangPurpose.RECIPIENT, LangPurpose.TRANSLATION], identityT, true),
     EMPTY_PLACEHOLDER_VALUE,
   );
-  assert.equal(formatLanguagesByPurpose([], LangPurpose.GENERAL, identityT), EMPTY_PLACEHOLDER_VALUE);
+  assert.equal(formatLanguagesByPurpose([], LangPurpose.GENERAL, identityT, true), EMPTY_PLACEHOLDER_VALUE);
 });
 
 test("translates matching languageNames keys and falls back to the raw title", () => {

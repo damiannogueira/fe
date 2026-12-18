@@ -7,6 +7,7 @@ export function formatLanguagesByPurpose(
   languages: ApiLanguage[],
   purposes: LangPurpose | LangPurpose[],
   t: TFunction,
+  showEmptyPlaceholder?: boolean,
 ): string {
   const purposeSet = new Set(Array.isArray(purposes) ? purposes : [purposes]);
   const seen = new Set<number>();
@@ -16,7 +17,7 @@ export function formatLanguagesByPurpose(
     seen.add(lang.id);
     return true;
   });
-  if (filtered.length === 0) return EMPTY_PLACEHOLDER_VALUE;
+  if (filtered.length === 0 && showEmptyPlaceholder) return EMPTY_PLACEHOLDER_VALUE;
   return filtered
     .map((lang) => {
       const key = `languageNames.${lang.title.toLowerCase()}`;
