@@ -17,7 +17,7 @@ export function ArrowButtons({ currentIndex, setCurrentIndex, lastIndex, color }
   const atEnd = currentIndex >= lastIndex;
 
   return (
-    <ArrowsButtonContainer id="arrows-button-container">
+    <ArrowsButtonContainer>
       <ControlButton
         type="button"
         aria-label={t("common.pagination.previousPage")}

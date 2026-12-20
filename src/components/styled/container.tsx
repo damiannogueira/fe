@@ -131,9 +131,7 @@ export const CategoriesContainer = styled.div.attrs<ContainerProps>((props) => (
   gap: var(--homepage-volunteering-categories-grid-gap);
 `;
 
-export const PaginatedCardsContainer = styled.div.attrs<ContainerProps>((props) => ({
-  id: props.id,
-}))<ContainerProps>`
+export const PaginatedCardsContainer = styled.div<Omit<ContainerProps, "id">>`
   display: flex;
   flex-direction: column;
   gap: var(--spacing-20);
@@ -178,9 +176,7 @@ export const VisibleCardsContainer = styled.div.attrs<ContainerProps>((props) =>
   gap: var(--paginated-cards-visible-cards-container-gap);
 `;
 
-export const IndicatorsContainer = styled.div.attrs<ContainerProps>((props) => ({
-  id: props.id,
-}))<ContainerProps>`
+export const IndicatorsContainer = styled.div`
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -188,9 +184,7 @@ export const IndicatorsContainer = styled.div.attrs<ContainerProps>((props) => (
   gap: var(--spacing-8);
 `;
 
-export const ArrowsButtonContainer = styled.div.attrs<ContainerProps>((props) => ({
-  id: props.id,
-}))<ContainerProps>`
+export const ArrowsButtonContainer = styled.div`
   display: flex;
   flex-direction: row;
   align-items: center;

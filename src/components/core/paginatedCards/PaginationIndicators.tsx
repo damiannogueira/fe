@@ -22,7 +22,7 @@ export function PaginationIndicators({
   const pageArray = Array.from({ length: totalPages }, (_, index) => index);
 
   return (
-    <IndicatorRow id="indicators-container">
+    <IndicatorRow>
       {pageArray.map((page) => (
         <IndicatorButton
           type="button"

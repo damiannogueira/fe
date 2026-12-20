@@ -19,16 +19,21 @@ const containers = Object.fromEntries(
   ].map((name) => [name, "div"]),
 );
 
-function harness() {
+function harness({ realControls = false } = {}) {
   let page = 0;
-  let queue = [];
+  const queue = [];
+  const effects = [];
   let screenType = "mobile";
   let cards = cardList(8);
   let isOverlayingCards = false;
   let cardsPerPageMap = { mobile: 1, tablet: 2, desktop: 3 };
   let swipe;
   const { PaginatedCards } = loadModule(directory + "PaginatedCards.tsx", {
-    react: { useState: () => [page, (update) => queue.push(update)] },
+    react: {
+      useState: () => [page, (update) => queue.push(update)],
+      useEffect: (effect) => effects.push(effect),
+    },
+    "react-i18next": { useTranslation: () => ({ t: (key) => key }) },
     "@/hooks": {
       useSwipe: (...callbacks) => {
         swipe = callbacks;
@@ -37,8 +42,12 @@ function harness() {
     },
     "@/context/DeviceContext": { useScreenType: () => screenType },
     "@/components/styled/container": containers,
-    "./ArrowButtons": { ArrowButtons: "arrows" },
-    "./PaginationIndicators": { PaginationIndicators: "indicators" },
+    ...(realControls
+      ? {}
+      : {
+          "./ArrowButtons": { ArrowButtons: "arrows" },
+          "./PaginationIndicators": { PaginationIndicators: "indicators" },
+        }),
   });
   return {
     render(options = {}) {
@@ -50,16 +59,17 @@ function harness() {
       } = options);
       for (let attempt = 0; attempt < 10; attempt++) {
         for (const update of queue.splice(0)) page = typeof update === "function" ? update(page) : update;
-        const [arrows, content, indicators] = PaginatedCards({ ...colors, cards, isOverlayingCards, cardsPerPageMap })
-          .props.children;
-        if (queue.length === 0) return { arrows, content, indicators, swipe };
+        const carousel = PaginatedCards({ ...colors, cards, isOverlayingCards, cardsPerPageMap });
+        const [arrows, content, indicators] = carousel.props.children;
+        for (const effect of effects.splice(0)) effect();
+        if (queue.length === 0) return { carousel, arrows, content, indicators, swipe };
       }
       assert.fail("Pagination state did not converge");
     },
   };
 }
 
-test("eight cards keep a valid, persistent page across mobile, desktop and tablet", () => {
+test("eight cards retain the reference across repeated mobile, desktop and tablet transitions", () => {
   const h = harness();
   h.render().indicators.props.goToPage(7);
   assert.deepEqual(h.render().content.props.children, ["8"]);
@@ -67,12 +77,47 @@ test("eight cards keep a valid, persistent page across mobile, desktop and table
   assert.deepEqual(desktop.content.props.children, ["7", "8"]);
   assert.equal(desktop.arrows.props.currentIndex, 2);
   assert.equal(desktop.indicators.props.currentPage, 2);
-  assert.deepEqual(h.render({ screenType: "mobile" }).content.props.children, ["3"]);
+  assert.deepEqual(h.render({ screenType: "mobile" }).content.props.children, ["8"]);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    assert.deepEqual(h.render({ screenType: "tablet" }).content.props.children, ["7", "8"]);
+    assert.deepEqual(h.render({ screenType: "mobile" }).content.props.children, ["8"]);
+    assert.deepEqual(h.render({ screenType: "desktop" }).content.props.children, ["7", "8"]);
+  }
+  h.render({ screenType: "mobile" });
   h.render().arrows.props.setCurrentIndex(1);
   assert.deepEqual(h.render().content.props.children, ["2"]);
   h.render().indicators.props.goToPage(6);
   assert.deepEqual(h.render({ screenType: "tablet" }).content.props.children, ["7", "8"]);
   assert.deepEqual(h.render({ screenType: "desktop" }).content.props.children, ["7", "8"]);
+});
+
+test("navigation after resizing updates the reference and blocked actions preserve it", () => {
+  const h = harness({ realControls: true });
+  h.render().indicators.props.goToPage(7);
+  const desktop = h.render({ screenType: "desktop" });
+  const [, next] = desktop.arrows.type(desktop.arrows.props).props.children;
+  next.props.onClick();
+  next.props.onClick();
+  desktop.swipe[0]();
+  assert.deepEqual(h.render({ screenType: "mobile" }).content.props.children, ["8"]);
+
+  const tablet = h.render({ screenType: "tablet" });
+  const [previous] = tablet.arrows.type(tablet.arrows.props).props.children;
+  previous.props.onClick();
+  assert.deepEqual(h.render({ screenType: "mobile" }).content.props.children, ["5"]);
+
+  h.render({ screenType: "desktop" }).indicators.props.goToPage(2);
+  assert.deepEqual(h.render({ screenType: "mobile" }).content.props.children, ["7"]);
+  h.render({ screenType: "tablet" }).swipe[1]();
+  assert.deepEqual(h.render({ screenType: "mobile" }).content.props.children, ["5"]);
+});
+
+test("multiple carousels omit the three shared static IDs", () => {
+  const html = Array.from({ length: 2 }, () =>
+    renderToStaticMarkup(harness({ realControls: true }).render().carousel),
+  ).join("");
+  assert.equal((html.match(/aria-current="page"/g) ?? []).length, 2);
+  assert.doesNotMatch(html, /id="(?:indicators-container|arrows-button-container|paginated-cards-container)"/);
 });
 
 test("successive swipe callbacks advance once each and respect both bounds", () => {
