@@ -110,9 +110,12 @@
       "loading": "Loading upcoming events…",
       "empty": "No upcoming event is currently available."
     },
-    "testimonials": {
-      "header": "TESTIMONIALS",
-      "headerParagraph": "What Volunteers & Coordinators Say"
+    "meetTheVolunteers": {
+      "title": "Meet the volunteers",
+      "notice": "Content is loaded from Instagram when you click.",
+      "more": "More on Instagram",
+      "load": "Load Instagram reel featuring {{firstName}}",
+      "frameTitle": "Instagram reel featuring {{firstName}}"
     },
     "volunteeringCategories": {
       "header": "Ways you can volunteer",

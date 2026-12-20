@@ -110,9 +110,12 @@
       "loading": "Kommende Veranstaltungen werden geladen…",
       "empty": "Aktuell ist keine kommende Veranstaltung verfügbar."
     },
-    "testimonials": {
-      "header": "ERFAHRUNGSBERICHTE",
-      "headerParagraph": "Was Ehrenamtliche und Unterkünfte sagen"
+    "meetTheVolunteers": {
+      "title": "Meet the volunteers",
+      "notice": "Beim Anklicken werden Inhalte von Instagram geladen.",
+      "more": "Mehr auf Instagram",
+      "load": "Instagram-Reel mit {{firstName}} laden",
+      "frameTitle": "Instagram-Reel mit {{firstName}}"
     },
     "volunteeringCategories": {
       "header": "So kannst du dich ehrenamtlich engagieren",
