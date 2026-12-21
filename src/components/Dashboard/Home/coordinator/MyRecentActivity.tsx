@@ -16,7 +16,7 @@ const MENTION = /<@\d+>/g;
 
 function activityText(item: ApiMyActivityItem, t: TFunction): string {
   if (item.kind === MyActivityKind.CHANGE && item.changeType) {
-    return formatActivityDetail({ type: item.changeType, detail: item.text }, t);
+    return formatActivityDetail({ detail: item.text, match: item.match }, t);
   }
   return item.text.replace(LEADING_MENTION, "").replace(MENTION, "@");
 }

@@ -4,7 +4,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import i18next from "i18next";
-import { OpportunityVolunteerStatusType as Status, VolunteerAuditLogType } from "need4deed-sdk";
+import { OpportunityVolunteerStatusType as Status } from "need4deed-sdk";
 import { loadModule } from "./helpers/load-module.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -12,7 +12,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const dir = "src/components/Dashboard/Profile/sections/VolunteerActivityLog";
 
-const { parseMatchDetail } = loadModule(`${dir}/parse-match-detail.ts`);
 const { formatActivityDetail } = loadModule(`${dir}/format-activity-detail.ts`);
 
 const translations = (lng) =>
@@ -26,129 +25,64 @@ await i18n.init({
   showSupportNotice: false,
 });
 
-const matchEntry = (detail) => ({ type: VolunteerAuditLogType.OPPORTUNITY_STATUS_CHANGED, detail });
-
-test("parses Linked with and without status and imported marker", () => {
-  assert.deepEqual(parseMatchDetail('Linked to opportunity "Kleiderkammer" as opp-matched.'), {
-    kind: "linked",
-    title: "Kleiderkammer",
-    status: Status.MATCHED,
-    imported: false,
-  });
-  assert.deepEqual(parseMatchDetail('Linked to opportunity "Kleiderkammer".'), {
-    kind: "linked",
-    title: "Kleiderkammer",
-    status: undefined,
-    imported: false,
-  });
-  assert.deepEqual(parseMatchDetail('Linked to opportunity "X" as opp-active (imported).'), {
-    kind: "linked",
-    title: "X",
-    status: Status.ACTIVE,
-    imported: true,
-  });
-  assert.deepEqual(parseMatchDetail('Linked to opportunity "X" (imported).'), {
-    kind: "linked",
-    title: "X",
-    status: undefined,
-    imported: true,
-  });
-});
-
-test("parses Removed and status changes with and without from", () => {
-  assert.deepEqual(parseMatchDetail('Removed from opportunity "X" (was opp-past).'), {
-    kind: "removed",
-    title: "X",
-    from: Status.PAST,
-  });
-  assert.deepEqual(parseMatchDetail('Opportunity "X" status changed from opp-pending to opp-matched.'), {
-    kind: "statusChanged",
-    title: "X",
-    from: Status.PENDING,
-    to: Status.MATCHED,
-  });
-  assert.deepEqual(parseMatchDetail('Opportunity "X" status changed to opp-active.'), {
-    kind: "statusChanged",
-    title: "X",
-    from: undefined,
-    to: Status.ACTIVE,
-  });
-});
-
-test("keeps quotes and line breaks inside titles", () => {
-  assert.equal(parseMatchDetail('Linked to opportunity "Foo\nBar" as opp-pending.').title, "Foo\nBar");
-  assert.equal(parseMatchDetail('Linked to opportunity "Café "Am Park"" as opp-pending.').title, 'Café "Am Park"');
-  assert.equal(parseMatchDetail('Opportunity "say "hi" to" status changed to opp-past.').title, 'say "hi" to');
-});
-
-test("accepts unknown opp-* statuses", () => {
-  assert.deepEqual(parseMatchDetail('Linked to opportunity "X" as opp-on-hold.'), {
-    kind: "linked",
-    title: "X",
-    status: "opp-on-hold",
-    imported: false,
-  });
-});
-
-test("returns null for non-opp statuses and other sentences", () => {
-  for (const detail of [
-    'Linked to opportunity "X" as matched.',
-    'Removed from opportunity "X" (was matched).',
-    'Opportunity "X" status changed from opp-pending to done.',
-    'Linked to opportunity "X" as opp-matched',
-    "Phone number changed.",
-    "",
-  ]) {
-    assert.equal(parseMatchDetail(detail), null, detail);
-  }
-});
+const DETAIL = "English detail sentence.";
+const entry = (match) => ({ detail: DETAIL, match: { opportunityId: 7, opportunityTitle: "X", ...match } });
 
 test("formats match entries in en and de with status labels", () => {
   const cases = [
     [
-      'Linked to opportunity "Kleiderkammer & Co" as opp-pending.',
+      { kind: "linked", opportunityTitle: "Kleiderkammer & Co", to: Status.PENDING, imported: false },
       'Linked to "Kleiderkammer & Co" as Pending',
       "Verknüpft mit „Kleiderkammer & Co“ als Angefragt",
     ],
-    ['Linked to opportunity "X".', 'Linked to "X"', "Verknüpft mit „X“"],
+    [{ kind: "linked", imported: false }, 'Linked to "X"', "Verknüpft mit „X“"],
     [
-      'Linked to opportunity "X" as opp-matched (imported).',
+      { kind: "linked", to: Status.MATCHED, imported: true },
       'Linked to "X" as Matched (imported, date approximate)',
       "Verknüpft mit „X“ als Zugeordnet (importiert, Datum ungefähr)",
     ],
-    ['Removed from opportunity "X" (was opp-past).', 'Removed from "X" (was Past)', "Entfernt aus „X“ (war Vergangen)"],
+    [{ kind: "removed", from: Status.PAST }, 'Removed from "X" (was Past)', "Entfernt aus „X“ (war Vergangen)"],
     [
-      'Opportunity "X" status changed from opp-matched to opp-active.',
+      { kind: "status-changed", from: Status.MATCHED, to: Status.ACTIVE },
       '"X": Matched → Active',
       "„X“: Zugeordnet → Aktiv",
     ],
-    ['Opportunity "X" status changed to opp-active.', '"X": status changed to Active', "„X“: Status geändert zu Aktiv"],
+    [{ kind: "status-changed", to: Status.ACTIVE }, '"X": status changed to Active', "„X“: Status geändert zu Aktiv"],
   ];
-  for (const [detail, en, de] of cases) {
-    assert.equal(formatActivityDetail(matchEntry(detail), i18n.getFixedT("en")), en);
-    assert.equal(formatActivityDetail(matchEntry(detail), i18n.getFixedT("de")), de);
+  for (const [match, en, de] of cases) {
+    assert.equal(formatActivityDetail(entry(match), i18n.getFixedT("en")), en);
+    assert.equal(formatActivityDetail(entry(match), i18n.getFixedT("de")), de);
   }
 });
 
-test("shows the raw detail for other entry types and unparsed sentences", () => {
+test("keeps quotes and line breaks inside titles", () => {
   const t = i18n.getFixedT("en");
+  const linked = (opportunityTitle) => entry({ kind: "linked", opportunityTitle, imported: false });
+  assert.equal(formatActivityDetail(linked('Café "Am Park"'), t), 'Linked to "Café "Am Park""');
+  assert.equal(formatActivityDetail(linked("Foo\nBar"), t), 'Linked to "Foo\nBar"');
+});
+
+test("falls back to #<id> without a title or with an empty one", () => {
+  const t = i18n.getFixedT("en");
+  const match = { kind: "removed", opportunityId: 13, from: Status.PAST };
+  assert.equal(formatActivityDetail({ detail: DETAIL, match }, t), 'Removed from "#13" (was Past)');
   assert.equal(
-    formatActivityDetail(
-      { type: VolunteerAuditLogType.CONTACT_DETAILS_CHANGED, detail: 'Linked to opportunity "X".' },
-      t,
-    ),
-    'Linked to opportunity "X".',
+    formatActivityDetail({ detail: DETAIL, match: { ...match, opportunityTitle: "" } }, t),
+    'Removed from "#13" (was Past)',
   );
-  assert.equal(
-    formatActivityDetail(matchEntry('Linked to opportunity "X" as matched.'), t),
-    'Linked to opportunity "X" as matched.',
-  );
+});
+
+test("shows the raw detail without a match, an opportunity reference or a known kind", () => {
+  const t = i18n.getFixedT("en");
+  assert.equal(formatActivityDetail(entry({ kind: "replaced" }), t), DETAIL);
+  assert.equal(formatActivityDetail({ detail: DETAIL }, t), DETAIL);
+  assert.equal(formatActivityDetail({ detail: DETAIL, match: { kind: "removed", from: Status.PAST } }, t), DETAIL);
 });
 
 test("an unknown opp-* status keeps the sentence translated and shows the raw id", () => {
   assert.equal(
     formatActivityDetail(
-      matchEntry('Opportunity "X" status changed from opp-matched to opp-on-hold.'),
+      entry({ kind: "status-changed", from: Status.MATCHED, to: "opp-on-hold" }),
       i18n.getFixedT("de"),
     ),
     "„X“: Zugeordnet → opp-on-hold",
