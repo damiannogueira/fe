@@ -1,6 +1,6 @@
 import { useGetQuery } from "@/hooks";
-import { ApiVolunteerAuditLogGet } from "need4deed-sdk";
-import { apiPathVolunteer } from "@/config/constants";
+import { ApiOpportunityAuditLogGet, ApiVolunteerAuditLogGet } from "need4deed-sdk";
+import { apiPathOpportunity, apiPathVolunteer } from "@/config/constants";
 
 export const useGetVolunteerActivityLog = (volunteerId: number) => {
   const queryKey = ["volunteer", String(volunteerId), "activity-log"];
@@ -14,4 +14,14 @@ export const useGetVolunteerActivityLog = (volunteerId: number) => {
     activities,
     isLoading,
   };
+};
+
+export const useGetOpportunityActivityLog = (opportunityId: number, enabled: boolean) => {
+  const { data: activities = [] } = useGetQuery<ApiOpportunityAuditLogGet[]>({
+    queryKey: ["opportunity", String(opportunityId), "audit-log"],
+    apiPath: `${apiPathOpportunity}/${opportunityId}/audit-log`,
+    enabled,
+  });
+
+  return activities;
 };

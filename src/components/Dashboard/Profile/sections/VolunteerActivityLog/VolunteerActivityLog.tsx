@@ -7,12 +7,9 @@ import { Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow } f
 import { formatDateTime } from "../shared/utils/formatDateTime";
 import { formatActivityDetail } from "./format-activity-detail";
 
-type VolunteerActivityLogProps = {
-  volunteer: ApiVolunteerGet;
-};
+type ActivityLogEntry = { id: number; type: string; detail: string; occurredAt: Date };
 
-export const VolunteerActivityLog = ({ volunteer }: VolunteerActivityLogProps) => {
-  const { activities } = useGetVolunteerActivityLog(volunteer.id);
+export const ActivityLogTable = ({ activities }: { activities: ActivityLogEntry[] }) => {
   const { t } = useTranslation();
 
   return (
@@ -41,4 +38,14 @@ export const VolunteerActivityLog = ({ volunteer }: VolunteerActivityLogProps) =
       )}
     </SectionWrapper>
   );
+};
+
+type VolunteerActivityLogProps = {
+  volunteer: ApiVolunteerGet;
+};
+
+export const VolunteerActivityLog = ({ volunteer }: VolunteerActivityLogProps) => {
+  const { activities } = useGetVolunteerActivityLog(volunteer.id);
+
+  return <ActivityLogTable activities={activities} />;
 };

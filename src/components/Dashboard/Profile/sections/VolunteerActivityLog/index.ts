@@ -1,1 +1,1 @@
-export { VolunteerActivityLog } from "./VolunteerActivityLog";
+export { ActivityLogTable, VolunteerActivityLog } from "./VolunteerActivityLog";
