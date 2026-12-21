@@ -899,7 +899,7 @@
     "login": {
       "login": "Anmelden",
       "createNgoAccount": "NGO-Konto erstellen",
-      "createVolunteerAccount": "Freiwilligenkonto erstellen",
+      "createVolunteerAccount": "Konto für Ehrenamtliche erstellen",
       "newToNeed4Deed": "Neu bei Need4Deed?",
       "email": "Email",
       "password": "Passwort",
@@ -1155,10 +1155,10 @@
       },
       "dangerZone": {
         "title": "Gefahrenzone",
-        "deleteButton": "Ehrenamtliche:n löschen",
+        "deleteButton": "Ehrenamtliche*n löschen",
         "confirmTitle": "Dieses Profil löschen?",
         "confirmMessage": "Dadurch wird das Profil von \"{{name}}\" dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
-        "deleteSuccess": "Ehrenamtliche:r erfolgreich gelöscht"
+        "deleteSuccess": "Ehrenamtliche*r erfolgreich gelöscht"
       },
       "ownerMovedAway": "Die Person gehört jetzt zu einer anderen Einrichtung. Ihr Profil ist für need4deed nicht mehr sichtbar."
     },
@@ -1168,7 +1168,7 @@
       "table": {
         "title": "Name",
         "type": "Typ",
-        "volunteerSearch": "Freiwilligensuche",
+        "volunteerSearch": "Suche nach Ehrenamtlichen",
         "district": "Bezirk",
         "activeVolunteers": "Aktive Ehrenamtliche",
         "numberOfOpportunities": "Anzahl der Einsätze",
@@ -1621,7 +1621,7 @@
           "inactive": "Inaktiv",
           "inactive_description": "Diese Einrichtung arbeitet nicht mehr mit der Organisation zusammen.",
           "incontact_description": "Diese Einrichtung ist in Kontakt mit der Organisation.",
-          "triedToContact_description": "Es wurde versucht, diese Einrichtung/dieses Projekt zu kontaktieren."
+          "triedToContact_description": "Es wurde versucht, diese Einrichtung zu kontaktieren."
         },
         "optionsVolSearch": {
           "agent-not-needed": "Keine Ehrenamtlichen mehr benötigt",
@@ -1631,7 +1631,7 @@
         "cancel": "Abbrechen",
         "save": "Speichern"
       },
-      "statusUpdateSuccess": "Status der Einrichtung/des Projekts erfolgreich aktualisiert",
+      "statusUpdateSuccess": "Status der Einrichtung erfolgreich aktualisiert",
       "contactDetails": {
         "title": "Kontaktdaten",
         "firstName": "Vorname",
@@ -2264,8 +2264,8 @@
           "beforeTracking": "Vor Beginn der Erfassung",
           "beforeTrackingNote": "„Vor Beginn der Erfassung“ umfasst Antworten, die gesammelt wurden, bevor wir festgehalten haben, wann sie gegeben wurden. Sie sind daher nicht im Diagramm oben enthalten."
         },
-        "ownedNote": "Zählt neue Ehrenamtliche, die einer Einrichtung gehören (ohne need4deed), nach Registrierung. Die Zahlen folgen der aktuellen Einrichtung: Wird ein*e Ehrenamtliche*r neu zugeordnet, ändern sich auch frühere Zeiträume.",
-        "ownedMatchesNote": "Zählt Ehrenamtliche von Einrichtungen (ohne need4deed), die im Zeitraum vermittelt wurden. Die Zahlen folgen der aktuellen Einrichtung: Wird ein*e Ehrenamtliche*r neu zugeordnet, ändern sich auch frühere Zeiträume."
+        "ownedNote": "Zählt neue Ehrenamtliche, die einer Einrichtung gehören (ohne need4deed), nach Registrierung. Die Zahlen folgen der aktuellen Einrichtung: Wechselt ein*e Ehrenamtliche*r die Einrichtung, ändern sich auch frühere Zeiträume.",
+        "ownedMatchesNote": "Zählt Ehrenamtliche von Einrichtungen (ohne need4deed), die im Zeitraum vermittelt wurden. Die Zahlen folgen der aktuellen Einrichtung: Wechselt ein*e Ehrenamtliche*r die Einrichtung, ändern sich auch frühere Zeiträume."
       },
       "emailTemplates": {
         "helper": "Bearbeite die E-Mails, die die Plattform verschickt. Gespeicherte Änderungen gelten nach wenigen Minuten für neue E-Mails.",
