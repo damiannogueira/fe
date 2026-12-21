@@ -20,15 +20,18 @@ import { exportAgentIds, sortAgentOptions } from "@/utils/agent-options";
 import {
   ApiAgentVolunteerExportQuery,
   ApiOptionLists,
+  ApiSearchSuggestion,
   ApiVolunteerListFilter,
   Lang,
   LangPurpose,
   ProfileVolunteeringType,
   QueryParamsKeys,
+  SearchScope,
   SortOrder,
   UserRole,
   VolunteerStateEngagementType,
 } from "need4deed-sdk";
+import { ROUTES } from "@/constants/routes";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import CardsHeader from "../common/CardsHeader/CardsHeader";
 import {
@@ -44,7 +47,7 @@ import {
   PREFILLED_PARAM,
   withPrefilledMarker,
 } from "../common/CardsFilter/matchingPrefill";
-import { withOptionFilters } from "../common/CardsFilter/selectionFilters";
+import { applySearchSuggestion, withOptionFilters } from "../common/CardsFilter/selectionFilters";
 import { volunteerFilterConfigs } from "./Filters/config";
 import {
   DEFAULT_NGO_VOLUNTEER_ENGAGEMENTS,
@@ -207,6 +210,15 @@ export function Volunteers() {
 
   const handleSearchInputChange = (searchInput: string) => {
     handleFilterUpdate((prev) => ({ ...prev, [QueryParamsKeys.SEARCH]: searchInput }));
+  };
+
+  const handleSuggestionPick = (suggestion: ApiSearchSuggestion) => {
+    if (!suggestion.filterKey && suggestion.id) {
+      const params = opportunityId ? `?opportunity=${opportunityId}` : "";
+      router.push(`${ROUTES.volunteerDetail(i18n.language, suggestion.id)}${params}`);
+      return;
+    }
+    handleFilterUpdate((prev) => applySearchSuggestion(volunteerFilterConfigs, prev, suggestion, apiFilterOptions));
   };
 
   const handleSortChange = (sortOrder: string) => {
@@ -405,6 +417,8 @@ export function Volunteers() {
           }
           onSearchInputChange={handleSearchInputChange}
           searchValue={cardsFilter.search}
+          searchScope={SearchScope.VOLUNTEER}
+          onSuggestionPick={handleSuggestionPick}
           showSearch={!isAgent || isMyVolunteers}
           sortOrder={sortOrder}
           onSortOrderChange={handleSortChange}

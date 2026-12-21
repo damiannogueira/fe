@@ -6,7 +6,7 @@ import { loadModule } from "./helpers/load-module.mjs";
 const { QueryParamsKeys } = sdk;
 const { ViewMode } = loadModule("src/components/Dashboard/common/types.ts");
 const { createViewFilterParams } = loadModule("src/components/Dashboard/common/CardsFilter/helpers.ts");
-const { getVisibleSelectionFilterSections } = loadModule(
+const { applySearchSuggestion, getVisibleSelectionFilterSections } = loadModule(
   "src/components/Dashboard/common/CardsFilter/selectionFilters.ts",
 );
 const { volunteerFilterConfigs } = loadModule("src/components/Dashboard/Volunteers/Filters/config.ts");
@@ -75,4 +75,45 @@ test("taking the current search input cancels its pending navigation", (context)
   onChange({ target: { value: "next term" } });
   context.mock.timers.tick(500);
   assert.deepEqual(searches, ["next term"]);
+});
+
+const options = {
+  district: [{ id: 7, title: "Mitte" }],
+  agent_type: [{ id: 3, title: "Tandem" }],
+};
+
+test("a picked suggestion with a matching filter becomes a chip and clears the search text", () => {
+  const filter = { search: "Mit", district: { Mitte: false }, language: {} };
+  const next = applySearchSuggestion(
+    volunteerFilterConfigs,
+    filter,
+    { category: "district", label: "Mitte", id: 7, filterKey: "district", filterValue: "7" },
+    options,
+  );
+  assert.deepEqual(next, { search: "", district: { Mitte: true }, language: {} });
+  assert.equal(filter.district.Mitte, false);
+});
+
+test("an NGO type suggestion checks the type filter on the NGO page", () => {
+  const next = applySearchSuggestion(
+    agentFilterConfigs,
+    { search: "Tan", type: { Tandem: false } },
+    { category: "type", label: "Tandem", id: 3, filterKey: "type", filterValue: "3" },
+    options,
+  );
+  assert.deepEqual(next, { search: "", type: { Tandem: true } });
+});
+
+test("a suggestion the page can't filter on searches its label instead", () => {
+  const filter = { search: "Gar", district: { Mitte: false } };
+  for (const suggestion of [
+    { category: "skill", label: "Gardening", id: 2, filterKey: "skill", filterValue: "2" },
+    { category: "district", label: "Gone", id: 99, filterKey: "district", filterValue: "99" },
+    { category: "text", label: "Gardening" },
+  ]) {
+    assert.deepEqual(applySearchSuggestion(volunteerFilterConfigs, filter, suggestion, options), {
+      ...filter,
+      search: suggestion.label,
+    });
+  }
 });

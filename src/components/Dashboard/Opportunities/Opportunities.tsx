@@ -19,9 +19,11 @@ import {
   ApiAgentOpportunityExportQuery,
   ApiOpportunityListFilter,
   ApiOptionLists,
+  ApiSearchSuggestion,
   Lang,
   LangProficiency,
   QueryParamsKeys,
+  SearchScope,
   UserRole,
 } from "need4deed-sdk";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -39,7 +41,7 @@ import {
   PREFILLED_PARAM,
   withPrefilledMarker,
 } from "../common/CardsFilter/matchingPrefill";
-import { withOptionFilters } from "../common/CardsFilter/selectionFilters";
+import { applySearchSuggestion, withOptionFilters } from "../common/CardsFilter/selectionFilters";
 import { opportunityFilterConfigs } from "./Filters/config";
 import {
   DEFAULT_NGO_OPPORTUNITY_STATUSES,
@@ -187,6 +189,14 @@ export function Opportunities() {
     handleFilterUpdate((prev) => ({ ...prev, search: searchInput }));
   };
 
+  const handleSuggestionPick = (suggestion: ApiSearchSuggestion) => {
+    if (!suggestion.filterKey && suggestion.id) {
+      router.push(ROUTES.opportunityDetail(i18n.language, suggestion.id));
+      return;
+    }
+    handleFilterUpdate((prev) => applySearchSuggestion(opportunityFilterConfigs, prev, suggestion, apiFilterOptions));
+  };
+
   const handleSortChange = (order: string) => {
     const sort = parseSortParam(order);
     const params = new URLSearchParams(searchParams);
@@ -275,6 +285,8 @@ export function Opportunities() {
             />
           }
           onSearchInputChange={handleSearchInputChange}
+          searchScope={isOtherTab ? undefined : SearchScope.OPPORTUNITY}
+          onSuggestionPick={handleSuggestionPick}
           searchValue={cardsFilter.search}
           searchPlaceholder={t("dashboard.opportunities.card.search")}
           sortOrder={sortOrder}

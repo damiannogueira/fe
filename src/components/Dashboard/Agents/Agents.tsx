@@ -11,14 +11,14 @@ import CardsHeader from "../common/CardsHeader/CardsHeader";
 import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ApiAgentGetList, ApiOptionLists, SortOrder, UserRole } from "need4deed-sdk";
+import { ApiAgentGetList, ApiOptionLists, ApiSearchSuggestion, SearchScope, SortOrder, UserRole } from "need4deed-sdk";
 import { useGetQuery } from "@/hooks";
 import { apiPathOption, questionMark, ScreenTypes } from "@/config/constants";
 import { AgentCardsFilter } from "./Filters/types";
 import { createSelectedAgentFiltersAsFlatArray } from "./Filters/helpers";
 import { defaultAgentCardsFilter } from "./Filters/constants";
 import { createViewFilterParams, getClearFilter, getClearSingleFilter } from "../common/CardsFilter/helpers";
-import { withOptionFilters } from "../common/CardsFilter/selectionFilters";
+import { applySearchSuggestion, withOptionFilters } from "../common/CardsFilter/selectionFilters";
 import { agentFilterConfigs } from "./Filters/config";
 import { deserializeAgentFilters, serializeAgentFilters } from "./helpers";
 import FiltersContent from "./Filters/FiltersContent";
@@ -83,6 +83,14 @@ export const Agents = () => {
     handleFilterUpdate((prev) => ({ ...prev, search: searchInput }));
   };
 
+  const handleSuggestionPick = (suggestion: ApiSearchSuggestion) => {
+    if (!suggestion.filterKey && suggestion.id && !transferOpportunityId) {
+      router.push(ROUTES.organizationDetail(i18n.language, suggestion.id));
+      return;
+    }
+    handleFilterUpdate((prev) => applySearchSuggestion(agentFilterConfigs, prev, suggestion, apiFilterOptions));
+  };
+
   const handleSortChange = (order: string) => {
     setSortOrder(order as SortOrder);
   };
@@ -141,6 +149,8 @@ export const Agents = () => {
           showSort={viewMode !== ViewMode.MAP}
           filtersContent={<FiltersContent setFilter={handleFilterUpdate} filter={cardsFilter} viewMode={viewMode} />}
           onSearchInputChange={handleSearchInputChange}
+          searchScope={SearchScope.AGENT}
+          onSuggestionPick={handleSuggestionPick}
           searchValue={cardsFilter.search}
           searchPlaceholder={t("dashboard.agents.card.search")}
           sortOrder={sortOrder}
