@@ -116,7 +116,11 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
             opportunity={opportunity}
             onEditingChange={handleOppDetailsEditingChange}
           />
-          {isAuthorized && !isOppDetailsEditing && <OpportunityTranslations opportunityId={opportunity.id} />}
+          {isAuthorized && (
+            <div hidden={isOppDetailsEditing}>
+              <OpportunityTranslations opportunityId={opportunity.id} />
+            </div>
+          )}
         </>
       ),
     },
