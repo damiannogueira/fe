@@ -113,11 +113,18 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
           onHeaderButtonClick: () => opportunityDetailsRef.current?.handleEditClick(),
         }),
       subComponent: (
-        <OpportunityDetails
-          ref={opportunityDetailsRef}
-          opportunity={opportunity}
-          onEditingChange={handleOppDetailsEditingChange}
-        />
+        <>
+          <OpportunityDetails
+            ref={opportunityDetailsRef}
+            opportunity={opportunity}
+            onEditingChange={handleOppDetailsEditingChange}
+          />
+          {isAuthorized && (
+            <div hidden={isOppDetailsEditing}>
+              <OpportunityTranslations opportunityId={opportunity.id} />
+            </div>
+          )}
+        </>
       ),
     },
     {
@@ -245,11 +252,6 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
   }
 
   if (isAuthorized) {
-    sections.splice(1, 0, {
-      iconName: IconName.ClipboardText,
-      title: t("opportunityTranslations.title"),
-      subComponent: <OpportunityTranslations opportunityId={opportunity.id} />,
-    });
     sections.push({
       iconName: IconName.ChatCircleDots,
       title: `${t("dashboard.volunteerProfile.coordinatorComments")} • ${commentsCount}`,
