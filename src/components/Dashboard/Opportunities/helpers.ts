@@ -1,12 +1,4 @@
-import {
-  ApiLanguage,
-  ApiOptionLists,
-  LangPurpose,
-  OptionById,
-  OptionItem,
-  QueryParamsKeys,
-  SortOrder,
-} from "need4deed-sdk";
+import { ApiOptionLists, OptionById, OptionItem, QueryParamsKeys, SortOrder } from "need4deed-sdk";
 import { ReadonlyURLSearchParams } from "next/navigation";
 import { deserializeSelectionFilters, serializeSelectionFilters } from "../common/CardsFilter/selectionFilters";
 import { deserializeCommutePrefill, serializeCommutePrefill } from "../common/CardsFilter/matchingPrefill";
@@ -106,26 +98,6 @@ export function deserializeOpportunityFilters(
   });
 
   return newFilter;
-}
-
-export function getLanguagesByPurpose(languages: ApiLanguage[] | undefined, purpose: LangPurpose) {
-  if (!languages) return "";
-  return languages
-    .filter((lang) => lang.purpose === purpose)
-    .map((lang) => lang.title)
-    .join(", ");
-}
-
-export function getOpportunityDisplayLanguages(languages: ApiLanguage[] | undefined) {
-  if (!languages) return "";
-
-  return Array.from(
-    new Set(
-      [LangPurpose.RECIPIENT, LangPurpose.GENERAL].flatMap((purpose) =>
-        languages.filter((language) => language.purpose === purpose).map((language) => language.title),
-      ),
-    ),
-  ).join(", ");
 }
 
 export function getDistrictTitle(

@@ -2,22 +2,17 @@
 
 import { ROUTES } from "@/constants/routes";
 import type { ApiVolunteerOpportunityGetList, OptionItem } from "need4deed-sdk";
-import { ProfileVolunteeringType } from "need4deed-sdk";
+import { LangPurpose, ProfileVolunteeringType } from "need4deed-sdk";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { ClickableRow, TableCell, TruncatedText, WrappedText } from "@/components/core/common/Table";
 import { OPPORTUNITY_COL_WIDTHS } from "./opportunitiesTableColumns";
-import {
-  abbreviateDistrict,
-  formatAccompanyingDate,
-  formatSchedule,
-  getDistrictTitle,
-  getOpportunityDisplayLanguages,
-} from "./helpers";
+import { abbreviateDistrict, formatAccompanyingDate, formatSchedule, getDistrictTitle } from "./helpers";
 import { MatchedBadge } from "./styles";
 import { getMatchStatusDisplay, OpportunityMatchStatusType } from "./OpportunityCard.helpers";
 import { formatLocation } from "@/utils/helpers";
 import type { ApiOpportunityAccompanyingDetails } from "need4deed-sdk";
+import { formatLanguagesByPurpose } from "../Profile/sections/OpportunityDetails/formatters";
 
 type ExtendedOpportunity = ApiVolunteerOpportunityGetList & {
   statusMatch?: string;
@@ -56,7 +51,11 @@ export function OpportunityTableRow({ opportunity, isLast, districtsList, volunt
         ? formatSchedule(availability, t)
         : null;
 
-  const displayLanguages = getOpportunityDisplayLanguages(languages);
+  const displayLanguages = formatLanguagesByPurpose(
+    languages,
+    [LangPurpose.GENERAL, LangPurpose.RECIPIENT, LangPurpose.TRANSLATION],
+    t,
+  );
   const matchStatus = getMatchStatusDisplay(statusMatch, noMatchFound);
   const isMatched = matchStatus === OpportunityMatchStatusType.MATCHED;
   const statusLabel = matchStatus ? t(`dashboard.opportunities.matchStatus.${matchStatus}`) : "—";

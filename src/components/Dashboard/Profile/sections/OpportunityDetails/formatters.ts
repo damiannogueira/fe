@@ -1,4 +1,3 @@
-import { EMPTY_PLACEHOLDER_VALUE } from "@/config/constants";
 import { LanguageObject } from "@/types";
 import { TFunction } from "i18next";
 import { ApiLanguage, Lang, LangPurpose, OptionById } from "need4deed-sdk";
@@ -16,7 +15,6 @@ export function formatLanguagesByPurpose(
     seen.add(lang.id);
     return true;
   });
-  if (filtered.length === 0) return EMPTY_PLACEHOLDER_VALUE;
   return filtered
     .map((lang) => {
       const key = `languageNames.${lang.title.toLowerCase()}`;

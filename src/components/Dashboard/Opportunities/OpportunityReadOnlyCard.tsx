@@ -12,9 +12,10 @@ import {
   volunteerTypeIconMap,
 } from "./OpportunityCard.helpers";
 import { Card, LanguageRow, StatusDiv, StatusTagsDiv, TagDiv, TitleParagraph } from "./styles";
-import { getDistrictTitle, getLanguagesByPurpose } from "./helpers";
+import { getDistrictTitle } from "./helpers";
 import Link from "next/link";
 import { formatLocation } from "@/utils/helpers";
+import { formatLanguagesByPurpose } from "../Profile/sections/OpportunityDetails/formatters";
 
 type Props = {
   opportunity: ApiVolunteerOpportunityGetList;
@@ -34,8 +35,8 @@ export function OpportunityReadOnlyCard({ opportunity, districtsList }: Props) {
     };
 
   const matchStatus = getMatchStatusDisplay(statusMatch, noMatchFound);
-  const mainCommunication = getLanguagesByPurpose(languages, LangPurpose.GENERAL);
-  const recipientLanguage = getLanguagesByPurpose(languages, LangPurpose.RECIPIENT);
+  const mainCommunication = formatLanguagesByPurpose(languages, LangPurpose.GENERAL, t);
+  const recipientLanguage = formatLanguagesByPurpose(languages, [LangPurpose.RECIPIENT, LangPurpose.TRANSLATION], t);
 
   const districtTitle = getDistrictTitle(district, districtsList);
   const location = formatLocation(opportunity.postcode, districtTitle);
