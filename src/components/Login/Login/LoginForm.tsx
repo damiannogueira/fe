@@ -1,12 +1,12 @@
 import { ROUTES } from "@/constants/routes";
 import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
-import { useId, useMemo, useState } from "react";
+import { useId, useMemo } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import { FormInput } from "../../core/common";
-import { Button, Checkbox } from "../../core/button";
+import { Button } from "../../core/button";
 import { useMutationQuery } from "@/hooks";
 import { apiPathLogin, LOGIN_ERROR_TOAST_ID } from "@/config/constants";
 import { getLoginErrorKey } from "@/utils/apiErrors";
@@ -67,7 +67,6 @@ export const LoginForm = ({ onLoginSuccess }: LoginFormProps) => {
   const { lang } = useParams<{ lang: string }>();
   const { mutate: login, isPending } = useLoginMutation(onLoginSuccess);
   const fieldId = useId();
-  const [rememberMeChecked, setRememberMeChecked] = useState(false);
 
   const schema = useMemo(() => createLoginSchema(t), [t]);
   const {
@@ -131,14 +130,6 @@ export const LoginForm = ({ onLoginSuccess }: LoginFormProps) => {
       />
 
       <FormActions>
-        <Checkbox
-          checked={rememberMeChecked}
-          onChange={() => setRememberMeChecked(!rememberMeChecked)}
-          height="24px"
-          width="24px"
-          label={t("dashboard.login.rememberMe")}
-          labelFontSize="var(--dashboard-login-checkbox-label-fontSize)"
-        />
         <Link href={ROUTES.forgotPassword(lang)}>{t("dashboard.login.forgotPassword")}?</Link>
       </FormActions>
 

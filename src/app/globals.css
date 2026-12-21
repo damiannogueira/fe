@@ -667,7 +667,6 @@ html {
   --dashboard-volunteers-filters-accompanying-header-container-gap: 8px;
   --dashboard-login-content-container-width: min(638px, calc(100vw - 32px));
   --dashboard-login-content-container-gap: 32px;
-  --dashboard-login-checkbox-label-fontSize: 20px;
   --dashboard-login-forgot-password-label-fontWeight: 600;
   --dashboard-login-forgot-password-email-message-gap: 16px;
   --dashboard-notification-badge-container-bottom: 10px;

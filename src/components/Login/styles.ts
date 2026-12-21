@@ -25,7 +25,7 @@ export const StyledForm = styled.form`
 export const FormActions = styled.div`
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
 
   @media (max-width: 480px) {

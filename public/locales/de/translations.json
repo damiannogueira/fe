@@ -897,7 +897,6 @@
       "newToNeed4Deed": "Neu bei Need4Deed?",
       "email": "Email",
       "password": "Passwort",
-      "rememberMe": "Angemeldet bleiben",
       "forgotPassword": "Passwort vergessen",
       "errors": {
         "missingFields": "Bitte E-Mail und Passwort eingeben.",

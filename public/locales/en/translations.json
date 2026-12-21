@@ -889,7 +889,6 @@
       "newToNeed4Deed": "New to Need4Deed?",
       "email": "Email",
       "password": "Password",
-      "rememberMe": "Remember Me",
       "forgotPassword": "Forgot Password",
       "errors": {
         "missingFields": "Please enter your email and password.",
