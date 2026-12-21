@@ -235,7 +235,11 @@ export default function CardsHeader({
                     {shownSuggestions.map((suggestion, index) => (
                       <Fragment key={`${suggestion.category}-${suggestion.id ?? suggestion.label}`}>
                         {suggestion.category !== shownSuggestions[index - 1]?.category && (
-                          <Paragraph aria-hidden fontWeight="var(--font-weight-semibold)">
+                          <Paragraph
+                            aria-hidden
+                            fontWeight="var(--font-weight-semibold)"
+                            fontSize="var(--tag-autocomplete-font-size)"
+                          >
                             {t(SUGGESTION_CATEGORY_LABEL[suggestion.category])}
                           </Paragraph>
                         )}
