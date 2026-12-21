@@ -1,6 +1,7 @@
-import { IndicatorsContainer } from "@/components/styled/container";
+import { useTranslation } from "react-i18next";
 import Ellipse from "../../svg/Ellipse";
 import { colorMap } from "../../svg/utils";
+import { IndicatorButton, IndicatorRow } from "./styles";
 
 interface Props {
   currentPage: number;
@@ -17,18 +18,27 @@ export function PaginationIndicators({
   currentIndicatorColor,
   goToPage,
 }: Props) {
+  const { t } = useTranslation();
   const pageArray = Array.from({ length: totalPages }, (_, index) => index);
 
   return (
-    <IndicatorsContainer id="indicators-container">
+    <IndicatorRow>
       {pageArray.map((page) => (
-        <Ellipse
-          color={page === currentPage ? currentIndicatorColor : indicatorColor}
+        <IndicatorButton
+          type="button"
+          aria-label={t("common.pagination.goToPage", { page: page + 1 })}
+          aria-current={page === currentPage ? "page" : undefined}
           key={page}
           onClick={() => goToPage(page)}
-        />
+        >
+          <Ellipse
+            color={page === currentPage ? currentIndicatorColor : indicatorColor}
+            aria-hidden="true"
+            focusable="false"
+          />
+        </IndicatorButton>
       ))}
-    </IndicatorsContainer>
+    </IndicatorRow>
   );
 }
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useState } from "react";
+import { ReactNode, useEffect, useState } from "react";
 import { ArrowButtons } from "./ArrowButtons";
 import { colorMap } from "../../svg/utils";
 import { PaginationIndicators } from "./PaginationIndicators";
@@ -31,11 +31,22 @@ export function PaginatedCards({
   cardsPerPageMap,
   isOverlayingCards = false,
 }: Props) {
-  const [currentPage, setCurrentPage] = useState(0);
+  const [firstCard, setFirstCard] = useState(0);
   const screenType = useScreenType();
   const resolvedCardsPerPage = cardsPerPageMap?.[screenType] || 1;
 
-  const totalPages = Math.ceil(cards.length / resolvedCardsPerPage) - (isOverlayingCards ? 1 : 0);
+  const normalPages = Math.ceil(cards.length / resolvedCardsPerPage);
+  const totalPages = normalPages === 0 ? 0 : Math.max(1, normalPages - (isOverlayingCards ? 1 : 0));
+  const lastPage = Math.max(0, totalPages - 1);
+  const clampPage = (page: number) => Math.max(0, Math.min(page, lastPage));
+  const lastCard = Math.max(0, cards.length - 1);
+  const pageForCard = (cardIndex: number) => clampPage(Math.floor(cardIndex / resolvedCardsPerPage));
+  const currentPage = pageForCard(firstCard);
+
+  useEffect(() => {
+    if (firstCard > lastCard) setFirstCard((previous) => Math.min(previous, lastCard));
+  }, [firstCard, lastCard]);
+
   const startIndex = currentPage * resolvedCardsPerPage;
   const endIndex = startIndex + resolvedCardsPerPage;
   const visibleCards = cards.slice(startIndex, endIndex);
@@ -43,21 +54,25 @@ export function PaginatedCards({
   const nextCardElement = cards[endIndex];
   const showNavigation = totalPages > 1;
 
-  const goToPage = (pageNumber: number) => {
-    setCurrentPage(pageNumber);
-  };
+  const goToPage = (pageNumber: number) => setFirstCard(clampPage(pageNumber) * resolvedCardsPerPage);
+  const movePage = (delta: number) =>
+    setFirstCard((previous) => {
+      const page = pageForCard(previous);
+      const destination = clampPage(page + delta);
+      return destination === page ? previous : destination * resolvedCardsPerPage;
+    });
   const { onTouchStart, onTouchEnd } = useSwipe(
-    () => setCurrentPage((prev) => (prev < totalPages - 1 ? prev + 1 : prev)),
-    () => setCurrentPage((prev) => (prev > 0 ? prev - 1 : prev)),
+    () => movePage(1),
+    () => movePage(-1),
   );
 
   return (
-    <PaginatedCardsContainer id="paginated-cards-container" {...{ onTouchStart, onTouchEnd }}>
+    <PaginatedCardsContainer {...{ onTouchStart, onTouchEnd }}>
       {showNavigation && (
         <ArrowButtons
           currentIndex={currentPage}
-          lastIndex={totalPages - 1}
-          setCurrentIndex={setCurrentPage}
+          lastIndex={lastPage}
+          setCurrentIndex={goToPage}
           color={arrowButtonColor}
         />
       )}
@@ -65,7 +80,7 @@ export function PaginatedCards({
       {isOverlayingCards ? (
         <OverlayingVisibleCardsContainer id="overlaying-visible-cards-container">
           {visibleCards}
-          {endIndex === totalPages ? (
+          {nextCardElement == null || typeof nextCardElement === "boolean" ? null : currentPage === lastPage ? (
             nextCardElement
           ) : (
             <NextVisibleCardContainer>{nextCardElement}</NextVisibleCardContainer>

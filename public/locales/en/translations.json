@@ -1,4 +1,11 @@
 {
+  "common": {
+    "pagination": {
+      "previousPage": "Previous page",
+      "nextPage": "Next page",
+      "goToPage": "Go to page {{page}}"
+    }
+  },
   "notFound": {
     "message": "Page Not Found",
     "goHome": "Go Home"
