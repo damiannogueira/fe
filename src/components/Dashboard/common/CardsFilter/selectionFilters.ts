@@ -1,5 +1,5 @@
 import { TFunction } from "i18next";
-import { ApiOptionLists, EntityTableName } from "need4deed-sdk";
+import { ApiOptionLists, ApiSearchSuggestion, EntityTableName } from "need4deed-sdk";
 import { ReadonlyURLSearchParams } from "next/navigation";
 import { ViewMode } from "../types";
 import { createFilterFromOption, generateNestedFilterControlItems } from "./helpers";
@@ -118,3 +118,18 @@ export const deserializeSelectionFilters = <TFilter>(
 
 export const getSectionItems = (sections: SelectionFilterSection[], key: string): FilterItem[] =>
   sections.find((section) => section.key === key)?.items ?? [];
+
+export const applySearchSuggestion = <TFilter extends { search: string }>(
+  configs: SelectionFilterConfigs<TFilter>,
+  filter: TFilter,
+  { filterKey, filterValue, label }: ApiSearchSuggestion,
+  apiFilterOptions?: ApiOptionLists,
+): TFilter => {
+  const option = filterKey ? (configs as Record<string, SelectionFilterConfig>)[filterKey]?.option : undefined;
+  const title = option ? apiFilterOptions?.[option]?.find(({ id }) => String(id) === filterValue)?.title : undefined;
+  const selection = filterKey
+    ? ((filter as Record<string, unknown>)[filterKey] as SelectionMap | undefined)
+    : undefined;
+  if (!filterKey || title === undefined || selection?.[title] === undefined) return { ...filter, search: label };
+  return { ...filter, search: "", [filterKey]: { ...selection, [title]: true } };
+};

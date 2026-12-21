@@ -1,5 +1,9 @@
-import { ReactNode, useEffect, useId, useRef, useState } from "react";
+import { Fragment, KeyboardEvent, ReactNode, useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { ApiSearchSuggestion, SearchScope, SearchSuggestionCategory } from "need4deed-sdk";
+import { useGetQuery } from "@/hooks";
+import { apiPathSearchSuggest } from "@/config/constants";
+import { AutocompleteContainer, AutocompleteRow } from "../../Profile/sections/Comments/common/styles";
 
 import { Paragraph } from "../../../styled/text";
 import type { SearchHandle } from "../../../core/common/Search";
@@ -26,6 +30,21 @@ import {
   TabsSearchBarContainer,
   RemoveFilterButton,
 } from "./styles";
+
+const SUGGESTION_CATEGORY_LABEL: Record<SearchSuggestionCategory, string> = {
+  [SearchSuggestionCategory.NAME]: "dashboard.volunteers.table.name",
+  [SearchSuggestionCategory.CONTACT]: "website.footer.contact",
+  [SearchSuggestionCategory.DISTRICT]: "dashboard.volunteers.filters.district",
+  [SearchSuggestionCategory.LANGUAGE]: "dashboard.volunteers.filters.languages",
+  [SearchSuggestionCategory.SKILL]: "dashboard.volunteers.filters.skills",
+  [SearchSuggestionCategory.ACTIVITY]: "dashboard.volunteers.filters.activities",
+  [SearchSuggestionCategory.TYPE]: "dashboard.agents.filters.type.header",
+  [SearchSuggestionCategory.STATUS]: "dashboard.agents.filters.engagementStatus.header",
+  [SearchSuggestionCategory.NGO]: "dashboard.opportunities.table.agentName",
+  [SearchSuggestionCategory.TEXT]: "dashboard.agents.card.search",
+};
+
+const MIN_SUGGEST_LENGTH = 2;
 
 export type HeadlineOption = {
   key: string;
@@ -64,6 +83,8 @@ type Props = {
   selectedHeadline?: string;
   onHeadlineChange?: (key: string) => void;
   subheader?: string;
+  searchScope?: SearchScope;
+  onSuggestionPick?: (suggestion: ApiSearchSuggestion) => void;
 };
 
 export default function CardsHeader({
@@ -92,12 +113,56 @@ export default function CardsHeader({
   selectedHeadline,
   onHeadlineChange,
   subheader,
+  searchScope,
+  onSuggestionPick,
 }: Props) {
   const { t } = useTranslation();
   const filtersId = useId();
   const search = useRef<SearchHandle>(null);
   const filtersButton = useRef<HTMLButtonElement>(null);
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
+  const [isSuggestOpen, setIsSuggestOpen] = useState(false);
+  const [activeSuggestion, setActiveSuggestion] = useState(-1);
+  const suggestQuery = searchScope && isSuggestOpen ? searchValue.trim() : "";
+  const isSuggesting = suggestQuery.length >= MIN_SUGGEST_LENGTH;
+  const { data: suggestions } = useGetQuery<ApiSearchSuggestion[]>({
+    queryKey: ["search-suggest", searchScope ?? "", suggestQuery],
+    apiPath: `${apiPathSearchSuggest}?${new URLSearchParams({ scope: searchScope ?? "", q: suggestQuery })}`,
+    enabled: isSuggesting,
+    toastOnError: false,
+  });
+  const shownSuggestions = isSuggesting ? (suggestions ?? []) : [];
+
+  const handleSearchChange = (input: string) => {
+    setIsSuggestOpen(true);
+    setActiveSuggestion(-1);
+    onSearchInputChange(input);
+  };
+
+  const pickSuggestion = (suggestion: ApiSearchSuggestion) => {
+    search.current?.takeInputValue();
+    setIsSuggestOpen(false);
+    setActiveSuggestion(-1);
+    onSuggestionPick?.(suggestion);
+  };
+
+  const handleSuggestKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const count = shownSuggestions.length;
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      if (!count) return;
+      event.preventDefault();
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      setActiveSuggestion(activeSuggestion < 0 && step < 0 ? count - 1 : (activeSuggestion + step + count) % count);
+      return;
+    }
+    if (event.key === "Escape") setIsSuggestOpen(false);
+    if (event.key !== "Enter") return;
+    const active = shownSuggestions[activeSuggestion];
+    if (active) return pickSuggestion(active);
+    const input = search.current?.takeInputValue();
+    setIsSuggestOpen(false);
+    if (input !== undefined) onSearchInputChange(input);
+  };
 
   useEffect(() => {
     if (!showListControls) setIsFiltersOpen(false);
@@ -147,15 +212,54 @@ export default function CardsHeader({
         <FilterControls>
           <SearchBarSectionContainer>
             {showSearch && (
-              <SearchField>
+              <SearchField
+                onKeyDown={searchScope ? handleSuggestKeyDown : undefined}
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget)) setIsSuggestOpen(false);
+                }}
+              >
                 <Search
                   ref={search}
                   placeHolder={searchPlaceholder ?? `${t("dashboard.searchPlaceHolder")}...`}
-                  onInputChange={onSearchInputChange}
+                  onInputChange={handleSearchChange}
                   width="100%"
                   backgroundColor="var(--color-magnolia-light)"
                   value={searchValue}
                 />
+                {shownSuggestions.length > 0 && (
+                  <AutocompleteContainer
+                    role="listbox"
+                    aria-label={t("dashboard.agents.card.search")}
+                    style={{ left: 0, right: 0 }}
+                  >
+                    {shownSuggestions.map((suggestion, index) => (
+                      <Fragment key={`${suggestion.category}-${suggestion.id ?? suggestion.label}`}>
+                        {suggestion.category !== shownSuggestions[index - 1]?.category && (
+                          <Paragraph
+                            aria-hidden
+                            fontWeight="var(--font-weight-semibold)"
+                            fontSize="var(--tag-autocomplete-font-size)"
+                          >
+                            {t(SUGGESTION_CATEGORY_LABEL[suggestion.category])}
+                          </Paragraph>
+                        )}
+                        <AutocompleteRow
+                          role="option"
+                          aria-selected={index === activeSuggestion}
+                          onMouseDown={(event) => event.preventDefault()}
+                          onClick={() => pickSuggestion(suggestion)}
+                          style={
+                            index === activeSuggestion
+                              ? { backgroundColor: "var(--editableField-optionRow-selectedBg)" }
+                              : undefined
+                          }
+                        >
+                          {suggestion.label}
+                        </AutocompleteRow>
+                      </Fragment>
+                    ))}
+                  </AutocompleteContainer>
+                )}
               </SearchField>
             )}
             {showListControls && (

@@ -88,6 +88,7 @@ export const SearchBarSectionContainer = styled.div`
 `;
 
 export const SearchField = styled.div`
+  position: relative;
   flex: 1 1 14rem;
   min-width: 0;
   max-width: var(--filters-search-bar-width);
