@@ -78,7 +78,7 @@ export function Opportunities() {
   const screenType = useScreenType();
   const { t, i18n } = useTranslation();
   const { mutate: exportCsv, isPending: isExporting } = useCsvExport<ApiAgentOpportunityExportQuery>();
-  const { traegerId } = useGetCurrentAgent();
+  const { directTraegerId, agentIds: memberAgentIds } = useGetCurrentAgent();
   const [numOfOpps, setNumOfOpps] = useState(0);
   const { data: apiFilterOptions } = useGetQuery<ApiOptionLists>({ queryKey: ["options"], apiPath: apiPathOption });
   const searchParams = useSearchParams();
@@ -132,11 +132,7 @@ export function Opportunities() {
     isReady: Boolean(user),
   });
 
-  const exportAgents = exportAgentIds(
-    projectId,
-    (user?.agentMemberships ?? []).map(({ agentId }) => agentId),
-    traegerId,
-  );
+  const exportAgents = exportAgentIds(projectId, memberAgentIds, directTraegerId);
   const handleExport = () => {
     const listFilter = buildOpportunityListFilter({
       filter: cardsFilter,

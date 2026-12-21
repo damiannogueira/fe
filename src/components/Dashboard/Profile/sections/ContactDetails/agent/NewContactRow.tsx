@@ -1,5 +1,5 @@
 import Button from "@/components/core/button/Button/Button";
-import { AgentRoles } from "@/config/constants";
+import { AGENT_ROLE_KEYS, AgentRoles } from "@/config/constants";
 import { useCreateAgentContact } from "@/hooks/useCreateAgentContact";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -14,8 +14,6 @@ type Props = {
   onDone: () => void;
 };
 
-const roleKeys = Object.values(AgentRoles);
-
 const emptyValues: ContactFormData = {
   firstName: "",
   lastName: "",
@@ -28,7 +26,10 @@ const emptyValues: ContactFormData = {
 export const NewContactRow = ({ agentId, onDone }: Props) => {
   const { t } = useTranslation();
   const { mutate: createContact, isPending } = useCreateAgentContact(agentId);
-  const { options, toLabel, toKey } = useEnumTranslation(roleKeys, "dashboard.agentProfile.contactDetails.roles");
+  const { options, toLabel, toKey } = useEnumTranslation(
+    AGENT_ROLE_KEYS,
+    "dashboard.agentProfile.contactDetails.roles",
+  );
 
   const schema = createContactFormSchema(t);
   const {

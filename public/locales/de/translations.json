@@ -117,9 +117,12 @@
       "loading": "Kommende Veranstaltungen werden geladen…",
       "empty": "Aktuell ist keine kommende Veranstaltung verfügbar."
     },
-    "testimonials": {
-      "header": "ERFAHRUNGSBERICHTE",
-      "headerParagraph": "Was Ehrenamtliche und Unterkünfte sagen"
+    "meetTheVolunteers": {
+      "title": "Meet the volunteers",
+      "notice": "Beim Anklicken werden Inhalte von Instagram geladen.",
+      "more": "Mehr auf Instagram",
+      "load": "Instagram-Reel mit {{firstName}} laden",
+      "frameTitle": "Instagram-Reel mit {{firstName}}"
     },
     "volunteeringCategories": {
       "header": "So kannst du dich ehrenamtlich engagieren",
@@ -1774,6 +1777,35 @@
       "agents": {
         "title": "Einrichtungen",
         "emptyState": "Diesem Träger sind noch keine Einrichtungen zugeordnet."
+      },
+      "logins": {
+        "title": "Träger-Logins",
+        "helper": "Verknüpfe einen bestehenden Einrichtungs-Login, damit diese Person Lesezugriff auf alle Einrichtungen dieses Trägers erhält.",
+        "emailLabel": "E-Mail",
+        "emailPlaceholder": "E-Mail des Einrichtungs-Logins eingeben",
+        "roleLabel": "Rolle",
+        "rolePlaceholder": "Rolle auswählen",
+        "add": "Hinzufügen",
+        "addSuccess": "Träger-Zugang erfolgreich vergeben",
+        "columns": {
+          "name": "Name",
+          "email": "E-Mail",
+          "role": "Rolle"
+        },
+        "emptyState": "Noch keine Träger-Logins zugewiesen.",
+        "loadError": "Träger-Logins konnten nicht geladen werden.",
+        "remove": "Entfernen",
+        "removeAria": "Träger-Zugang ({{role}}) für {{name}} entfernen",
+        "removeConfirmTitle": "Träger-Zugang entfernen?",
+        "removeConfirmMessage": "Möchtest du den Träger-Zugang ({{role}}) für {{name}} entfernen? Das Einrichtungs-Konto bleibt bestehen.",
+        "removeSuccess": "Träger-Zugang erfolgreich entfernt",
+        "errors": {
+          "emailRequired": "E-Mail ist erforderlich",
+          "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein",
+          "roleRequired": "Rolle ist erforderlich",
+          "noNgoLogin": "Kein Einrichtungs-Login mit dieser E-Mail",
+          "alreadyMember": "Diese Person hat bereits Träger-Zugang mit dieser Rolle"
+        }
       }
     },
     "opportunityProfile": {

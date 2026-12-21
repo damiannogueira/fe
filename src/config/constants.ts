@@ -1,6 +1,7 @@
 import { EntityType } from "@/components/Dashboard/Profile/types";
-import { Endpoint, EntityTableName, Lang } from "need4deed-sdk";
+import { AgentRoleType, Endpoint, EntityTableName, Lang } from "need4deed-sdk";
 export { AgentRoleType as AgentRoles } from "need4deed-sdk";
+export const AGENT_ROLE_KEYS = Object.values(AgentRoleType) as AgentRoleType[];
 export const tokenKey = "token";
 
 type DistrictMapEntity = EntityTableName.AGENT | EntityTableName.OPPORTUNITY | EntityTableName.VOLUNTEER;
@@ -33,6 +34,8 @@ export const apiPathUserContact = `${apiPathUser}/contact`;
 export const apiPathMe = `/${apiPrefix}/user/me`;
 export const apiPathPerson = `/${apiPrefix}/person/`;
 export const apiPathOrganization = `/${apiPrefix}/organization/`;
+export const apiPathOrganizationMember = (organizationId: number | string) =>
+  `${apiPathOrganization}${organizationId}/member`;
 export const apiPathRequestPasswordReset = `/${apiPrefix}/auth/request-reset`;
 export const apiPathPasswordReset = `/${apiPrefix}/auth/password-reset`;
 export const apiPathTrustedDomain = `/${apiPrefix}/trusted-domain`;
@@ -43,7 +46,6 @@ export const apiPathDistrictGeometry = `/${apiPrefix}/district-geometry`;
 export const apiPathCommute = (entityId: number, entity: EntityType) => `/${apiPrefix}/${entity}/${entityId}/commute`;
 export const apiPathAggregateDistrict = (entity: DistrictMapEntity) => `/${apiPrefix}/${entity}/districts`;
 export const apiPathDistrictMarker = (entity: DistrictMapEntity) => `/${apiPrefix}/${entity}/map`;
-export const cloudfrontDataURL = process.env.NEXT_PUBLIC_CLOUDFRONT_DATA_URL ?? "https://cdn.need4deed.org/data";
 export const cacheTTL = 1000 * 60 * 5;
 
 export const gdiBerlinRacApi =
@@ -66,7 +68,6 @@ export const loginLayoutStackingThreshold = 1024;
 export const videoGuideURL = "https://www.youtube.com/embed/tk5akHPd9oo?si=k01Klx7SxIWwKHO_&rel=0&autoplay=0";
 
 export const eightDays = 1000 * 60 * 60 * 24 * 8;
-export const twoDays = 1000 * 60 * 60 * 24 * 2;
 
 export const phoneRegEx = /^([+]?[\s0-9]+)?(\d{3}|[(]?[0-9]+[)])?([-]?[\s]?[0-9])+$/;
 

@@ -36,6 +36,11 @@ const StyledInput = styled.input<StyledInputProps>`
   ${(props) => props.$hasToggle && "padding-right: 48px;"}
   border: ${(props) => `var(--form-input-container-border${props.$errorsExist ? "-error" : ""})`};
 
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
   &:focus {
     outline: none;
     border: var(--form-input-container-border-focus);
@@ -74,6 +79,7 @@ interface Props {
   width?: string;
   backgroundColor?: string;
   value?: string;
+  disabled?: boolean;
   errors?: string[];
 }
 
@@ -88,6 +94,7 @@ export function FormInput({
   onBlur,
   width,
   backgroundColor,
+  disabled,
   errors,
 }: Props) {
   const { t } = useTranslation();
@@ -117,6 +124,7 @@ export function FormInput({
           onChange={handleInputChange}
           onBlur={onBlur}
           type={inputType}
+          disabled={disabled}
           width={width}
           $backgroundColor={backgroundColor}
           $errorsExist={errorsExist}
@@ -125,6 +133,7 @@ export function FormInput({
         {isPassword && (
           <ToggleButton
             type="button"
+            disabled={disabled}
             onClick={() => setShowPassword((prev) => !prev)}
             aria-label={t(showPassword ? "formInput.hidePassword" : "formInput.showPassword")}
           >

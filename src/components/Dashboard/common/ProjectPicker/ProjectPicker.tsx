@@ -10,32 +10,42 @@ import styled from "styled-components";
 
 export const PROJECT_PARAM = "project";
 
-export function useProjectParam() {
+export function useProjectParam(directOnly = false) {
   const searchParams = useSearchParams();
-  const { agentIds, traegerId, userRole, isLoading } = useGetCurrentAgent();
+  const { agentIds, readableAgentIds, organizationIds, directTraegerId, traegerId, userRole, isLoading } =
+    useGetCurrentAgent();
   const isAgent = userRole === UserRole.AGENT;
-  const isTraegerUser = isAgent && Boolean(traegerId);
+  const effectiveAgentIds = directOnly ? agentIds : readableAgentIds;
+  const effectiveTraegerId = directOnly ? directTraegerId : traegerId;
+  const hasOrganizationMembership = !directOnly && organizationIds.length > 0;
+  const isTraegerUser =
+    isAgent && effectiveAgentIds.length > 1 && (Boolean(effectiveTraegerId) || hasOrganizationMembership);
   const projectId = resolveProjectId({
     requested: searchParams.get(PROJECT_PARAM),
-    agentIds,
+    agentIds: effectiveAgentIds,
     isAgent,
     isLoading,
-    traegerId,
+    traegerId: effectiveTraegerId,
+    hasOrganizationMembership,
   });
   return { projectId, isTraegerUser };
 }
 
-export function ProjectPicker() {
+type Props = {
+  directOnly?: boolean;
+};
+
+export function ProjectPicker({ directOnly = false }: Props) {
   const { t } = useTranslation();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const { agentIds, currentAgents } = useGetCurrentAgent();
-  const { projectId, isTraegerUser } = useProjectParam();
+  const { agentIds, currentAgents, readableAgentOptions } = useGetCurrentAgent();
+  const { projectId, isTraegerUser } = useProjectParam(directOnly);
 
   if (!isTraegerUser) return null;
 
-  const options = sortAgentOptions(agentIds, currentAgents);
+  const options = directOnly ? sortAgentOptions(agentIds, currentAgents) : readableAgentOptions;
 
   const handleChange = (value: string) => {
     const params = new URLSearchParams(searchParams.toString());

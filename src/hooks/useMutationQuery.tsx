@@ -29,9 +29,10 @@ export async function mutateData<TData, TResponse>(
   apiPath: string,
   method: HttpMethod,
   data: TData,
+  params?: Record<string, unknown>,
 ): Promise<TResponse> {
   if (method === "delete") {
-    const response = await axios.delete(apiPath);
+    const response = await axios.delete(apiPath, params ? { params } : undefined);
     return response.data;
   }
   const response = await axios[method](apiPath, data);

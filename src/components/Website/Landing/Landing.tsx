@@ -5,14 +5,13 @@ import { Header } from "@/components/Header";
 import N4DLogo from "@/components/Layout/PageLayout/logos/N4DLogo";
 import { ProcessStepsSection } from "@/components/ProcessSteps";
 import { AppContainer } from "@/components/styled/container";
-import { TestimonialsSection } from "@/components/Testimonials";
+import { MeetTheVolunteers } from "@/components/MeetTheVolunteers";
 import { VolunteeringCategoriesSection } from "@/components/VolunteeringCategories";
 import { ScreenTypes } from "@/config/constants";
 import { useScreenType } from "@/context/DeviceContext";
-import { Lang } from "need4deed-sdk";
 import { Hero } from "./Hero";
 
-export function Landing({ lang }: { lang: Lang }) {
+export function Landing() {
   const screenType = useScreenType();
   const isBurgerMenu = screenType === ScreenTypes.MOBILE;
 
@@ -28,7 +27,7 @@ export function Landing({ lang }: { lang: Lang }) {
       <Hero />
       <VolunteeringCategoriesSection />
       <EventsSection />
-      <TestimonialsSection lang={lang} />
+      <MeetTheVolunteers />
       <ProcessStepsSection />
       <FooterPartnersSection />
     </AppContainer>
