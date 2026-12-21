@@ -1562,7 +1562,7 @@
     },
     "profile": {
       "loading": "Profil wird geladen...",
-      "notSetUp": "Dein Einrichtungsprofil ist noch nicht fertig eingerichtet.",
+      "notSetUp": "Dein Einrichtungsprofil ist noch nicht fertig.",
       "finishSetup": "Einrichtung abschließen",
       "setupLinkSent": "Wir haben Dir einen Link zum Abschließen der Einrichtung geschickt. Schau in Deine E-Mails.",
       "notVolProfSetUp": "Dein Ehrenamtsprofil ist noch nicht eingerichtet: Bitte schließe die Registrierung ab.",
@@ -2356,7 +2356,7 @@
       "nav": {
         "domains": "Domains",
         "stats": "Statistiken",
-        "ngoVolunteers": "Ehrenamtliche der Einrichtungen",
+        "ngoVolunteers": "Ehrenamtliche von Einrichtungen",
         "accounts": "Konten",
         "emailTemplates": "E-Mail-Vorlagen",
         "groups": "Gruppen"
@@ -4286,7 +4286,7 @@
     "alreadyUser": "Bereits registriert?",
     "loginLink": "In Deinem Konto anmelden",
     "completion": {
-      "title": "Schließe die Einrichtung Deines Kontos ab",
+      "title": "Schließe das Einrichten Deines Kontos ab",
       "subtitle": "Erzähl uns etwas über Dich"
     },
     "steps": {
@@ -4405,7 +4405,7 @@
     },
     "checkEmail": {
       "title": "Prüfe Deine E-Mail",
-      "description": "Wir haben einen Bestätigungslink an Deine E-Mail-Adresse gesendet. Klicke darauf, um die Einrichtung Deines Kontos fortzusetzen."
+      "description": "Wir haben einen Bestätigungslink an Deine E-Mail-Adresse gesendet. Klicke darauf, um das Einrichten Deines Kontos fortzusetzen."
     },
     "ngoLinkNotice": "Du registrierst Dich über den Link einer Einrichtung: Dein neues Konto gehört dann zu dieser Einrichtung.",
     "ngoLinkExpired": "Dieser Registrierungslink ist nicht mehr gültig. Bitte frag die Einrichtung nach einem neuen Link.",
