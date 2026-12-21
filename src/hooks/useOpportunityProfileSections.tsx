@@ -6,6 +6,7 @@ import { Comments } from "@/components/Dashboard/Profile/sections/Comments";
 import { ContactDetails } from "@/components/Dashboard/Profile/sections/ContactDetails";
 import { OpportunityDetails } from "@/components/Dashboard/Profile/sections/OpportunityDetails";
 import { OpportunityFeedback } from "@/components/Dashboard/Profile/sections/OpportunityFeedback";
+import { ActivityLogTable } from "@/components/Dashboard/Profile/sections/VolunteerActivityLog";
 import { shouldLoadFeedback } from "@/components/Dashboard/Profile/sections/OpportunityFeedback/helpers";
 import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
 import { useOpportunityFeedback } from "@/hooks/useOpportunityFeedback";
@@ -29,6 +30,7 @@ import { useCallback, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "./useAuth";
 import { useGetVolunteerOpportunityLinked } from "./useGetVolunteerOpportunityLinked";
+import { useGetOpportunityActivityLog } from "./useGetVolunteerActivityLog";
 
 export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | undefined) => {
   const { t, i18n } = useTranslation();
@@ -74,6 +76,7 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
     volunteerId,
     enabled: hasEditingRights,
   });
+  const activityLog = useGetOpportunityActivityLog(Number(opportunity?.id ?? 0), hasEditingRights && !!opportunity?.id);
 
   const { mutate: suggestMutate, isPending: isSuggesting } = useSuggestVolunteerOpportunity(() => {
     setIsSuggestDialogOpen(false);
@@ -220,6 +223,14 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
       iconName: IconName.ChatsTeardrop,
       title: t("dashboard.opportunityFeedback.title"),
       subComponent: <OpportunityFeedback opportunityId={Number(opportunity.id)} canWrite={!isOwnNgoInactive} />,
+    });
+  }
+
+  if (hasEditingRights) {
+    sections.push({
+      iconName: IconName.ChartLine,
+      title: t("dashboard.volunteerProfile.activityLog"),
+      subComponent: <ActivityLogTable activities={activityLog} />,
     });
   }
 

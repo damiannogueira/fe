@@ -1,4 +1,4 @@
-import { ApiVolunteerGet } from "need4deed-sdk";
+import { ApiOpportunityAuditLogGet, ApiVolunteerAuditLogGet, ApiVolunteerGet } from "need4deed-sdk";
 import { useGetVolunteerActivityLog } from "@/hooks/useGetVolunteerActivityLog";
 import { SectionEmptyState, SectionWrapper } from "../shared/styles";
 import { useTranslation } from "react-i18next";
@@ -7,12 +7,11 @@ import { Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow } f
 import { formatDateTime } from "../shared/utils/formatDateTime";
 import { formatActivityDetail } from "./format-activity-detail";
 
-type VolunteerActivityLogProps = {
-  volunteer: ApiVolunteerGet;
+type ActivityLogTableProps = {
+  activities: (ApiVolunteerAuditLogGet | ApiOpportunityAuditLogGet)[];
 };
 
-export const VolunteerActivityLog = ({ volunteer }: VolunteerActivityLogProps) => {
-  const { activities } = useGetVolunteerActivityLog(volunteer.id);
+export const ActivityLogTable = ({ activities }: ActivityLogTableProps) => {
   const { t } = useTranslation();
 
   return (
@@ -41,4 +40,14 @@ export const VolunteerActivityLog = ({ volunteer }: VolunteerActivityLogProps) =
       )}
     </SectionWrapper>
   );
+};
+
+type VolunteerActivityLogProps = {
+  volunteer: ApiVolunteerGet;
+};
+
+export const VolunteerActivityLog = ({ volunteer }: VolunteerActivityLogProps) => {
+  const { activities } = useGetVolunteerActivityLog(volunteer.id);
+
+  return <ActivityLogTable activities={activities} />;
 };
