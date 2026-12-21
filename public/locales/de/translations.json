@@ -550,7 +550,7 @@
         "success": "{{count}} E-Mails kopiert",
         "successSingle": "E-Mail kopiert",
         "copyAriaSingle": "E-Mail von {{name}} kopieren",
-        "copyAriaAllAgents": "Alle E-Mails der Einrichtungen/Projekte kopieren",
+        "copyAriaAllAgents": "Alle E-Mails der Einrichtungen kopieren",
         "copyAriaAllVolunteers": "Alle E-Mails der Ehrenamtlichen kopieren",
         "genericError": "Etwas ist schief gelaufen. Bitte versuche es erneut."
       },
@@ -559,7 +559,7 @@
         "success": "{{count}} Addresse kopiert",
         "successSingle": "Addresse kopiert",
         "copyAriaSingle": "Addresse von {{name}} kopieren",
-        "copyAriaAllAgents": "Alle Addressen der Einrichtungen/Projekte kopieren",
+        "copyAriaAllAgents": "Alle Adressen der Einrichtungen kopieren",
         "copyAriaAllVolunteers": "Alle Addressen der Ehrenamtlichen kopieren",
         "genericError": "Etwas ist schief gelaufen. Bitte versuche es erneut."
       }
@@ -743,7 +743,7 @@
         "privacy": "Datenschutz",
         "agreement": "Ehrenamtliche Vereinbarung",
         "help": "Hilfe",
-        "agents": "Einrichtungen / Projekte",
+        "agents": "Einrichtungen",
         "home": "Startseite",
         "posts": "Beiträge",
         "profile": "Profil",
@@ -1163,7 +1163,7 @@
       "ownerMovedAway": "Die Person gehört jetzt zu einer anderen Einrichtung. Ihr Profil ist für need4deed nicht mehr sichtbar."
     },
     "agents": {
-      "agents": "Einrichtungs-/Projektverzeichnis",
+      "agents": "Einrichtungsverzeichnis",
       "trustedDomains": "Vertrauenswürdige Domains",
       "table": {
         "title": "Name",
@@ -1571,7 +1571,7 @@
       "selectNgoProfile": "Einrichtungsprofil auswählen"
     },
     "agentProfile": {
-      "agentProfile": "Einrichtungs-/Projektprofil",
+      "agentProfile": "Einrichtungsprofil",
       "registeredSince": "Registriert seit",
       "engagementStatus": "Engagement-Status",
       "serviceType": "Dienstleistungsart",
@@ -2619,7 +2619,7 @@
           ]
         },
         "ngoMenuAgents": {
-          "title": "Einrichtungen / Projekte",
+          "title": "Einrichtungen",
           "blocks": [
             {
               "text": "Eine Übersicht aller Einrichtungen und Projekte, mit Filtern und Karte. Zu anderen Einrichtungen siehst Du nur wenige Angaben. Die Daten Deiner eigenen Einrichtung änderst Du unter „Profil“."
@@ -3435,7 +3435,7 @@
                 "Startseite: neueste Ehrenamtliche, neueste Einsätze, Kommentare, in denen Du markiert bist, und Deine letzten Aktivitäten",
                 "Ehrenamtliche: alle Ehrenamtlichen mit Filtern, als Liste, Karten oder Berlin-Karte",
                 "Einsätze: alle Einsätze aller Einrichtungen, mit Status und Filtern",
-                "Einrichtungen / Projekte: alle Einrichtungen und Träger mit ihren Profilen",
+                "Einrichtungen: alle Einrichtungen und Träger mit ihren Profilen",
                 "Beiträge: der Chat mit den Einrichtungen",
                 "Kalender: need4deed-Veranstaltungen erstellen und veröffentlichen",
                 "Admin: Konten, E-Mail-Vorlagen, Statistiken",
