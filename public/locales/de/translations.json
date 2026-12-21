@@ -99,7 +99,7 @@
     "footer": {
       "operator": "Träger",
       "about": "Über Uns",
-      "forOrganizations": "Für Organisationen",
+      "forOrganizations": "Für Einrichtungen",
       "faq": "FAQ",
       "legal": "Rechtliches",
       "privacy": "Datenschutz",
@@ -700,7 +700,7 @@
       }
     },
     "home": {
-      "ngoVolunteers": "NGO-Ehrenamtliche",
+      "ngoVolunteers": "Ehrenamtliche von Einrichtungen",
       "content": {
         "header": "Dashboard Startseite",
         "newTags": "Neueste Tags",
@@ -725,7 +725,7 @@
         "dashboard": "Dashboard",
         "volunteers": "Ehrenamtliche",
         "opportunities": "Einsätze",
-        "organizations": "Organisationen",
+        "organizations": "Einrichtungen",
         "racs": "RACs",
         "discussions": "Diskussionen",
         "calendar": "Kalender",
@@ -835,9 +835,9 @@
       "replyUpdated": "Antwort erfolgreich aktualisiert",
       "replyDeleted": "Antwort erfolgreich gelöscht",
       "linkOpportunity": "Einsatz verknüpfen",
-      "tagNgo": "Organisation markieren",
-      "searchNgos": "Organisationen suchen (in der Nähe zuerst)",
-      "noNgos": "Keine Organisationen gefunden",
+      "tagNgo": "Einrichtung markieren",
+      "searchNgos": "Einrichtungen suchen (in der Nähe zuerst)",
+      "noNgos": "Keine Einrichtungen gefunden",
       "searchOpportunities": "Einsätze suchen",
       "done": "Fertig",
       "addEmoji": "Emoji hinzufügen",
@@ -898,7 +898,7 @@
     },
     "login": {
       "login": "Anmelden",
-      "createNgoAccount": "NGO-Konto erstellen",
+      "createNgoAccount": "Einrichtungskonto erstellen",
       "createVolunteerAccount": "Konto für Ehrenamtliche erstellen",
       "newToNeed4Deed": "Neu bei Need4Deed?",
       "email": "Email",
@@ -1279,21 +1279,21 @@
         "success": "Einsatz erfolgreich übertragen"
       },
       "createAgent": {
-        "button": "Neue NGO hinzufügen",
-        "title": "Neue NGO hinzufügen",
-        "name": "Name der Organisation",
+        "button": "Neue Einrichtung hinzufügen",
+        "title": "Neue Einrichtung hinzufügen",
+        "name": "Name der Einrichtung",
         "addressStreet": "Straße",
         "addressPostcode": "Postleitzahl",
         "cancel": "Abbrechen",
         "submit": "Erstellen",
-        "success": "NGO erfolgreich erstellt",
+        "success": "Einrichtung erfolgreich erstellt",
         "conflict": {
-          "address": "An dieser Adresse gibt es bereits eine NGO.",
-          "open": "Bestehende NGO öffnen",
-          "createAnyway": "Andere NGO? Trotzdem erstellen"
+          "address": "An dieser Adresse gibt es bereits eine Einrichtung.",
+          "open": "Bestehende Einrichtung öffnen",
+          "createAnyway": "Andere Einrichtung? Trotzdem erstellen"
         },
         "validation": {
-          "titleRequired": "Name der Organisation ist erforderlich"
+          "titleRequired": "Name der Einrichtung ist erforderlich"
         }
       },
       "unclaimed": "Nicht übernommen"
@@ -1405,7 +1405,7 @@
       "description": "Beschreibung",
       "other": {
         "title": "Andere Einsätze",
-        "description": "Offene Einsätze anderer Organisationen. Angezeigt werden nur Titel und Bezirk.",
+        "description": "Offene Einsätze anderer Einrichtungen. Angezeigt werden nur Titel und Bezirk.",
         "empty": "Keine anderen Einsätze gefunden.",
         "columns": {
           "title": "Titel",
@@ -1562,13 +1562,13 @@
     },
     "profile": {
       "loading": "Profil wird geladen...",
-      "notSetUp": "Dein Organisationsprofil ist noch nicht fertig eingerichtet.",
+      "notSetUp": "Dein Einrichtungsprofil ist noch nicht fertig eingerichtet.",
       "finishSetup": "Einrichtung abschließen",
       "setupLinkSent": "Wir haben Dir einen Link zum Abschließen der Einrichtung geschickt. Schau in Deine E-Mails.",
       "notVolProfSetUp": "Dein Ehrenamtsprofil ist noch nicht eingerichtet: Bitte schließe die Registrierung ab.",
-      "nextNgoProfile": "Nächstes NGO-Profil",
-      "prevNgoProfile": "Vorheriges NGO-Profil",
-      "selectNgoProfile": "NGO-Profil auswählen"
+      "nextNgoProfile": "Nächstes Einrichtungsprofil",
+      "prevNgoProfile": "Vorheriges Einrichtungsprofil",
+      "selectNgoProfile": "Einrichtungsprofil auswählen"
     },
     "agentProfile": {
       "agentProfile": "Einrichtungs-/Projektprofil",
@@ -1619,8 +1619,8 @@
           "unresponsive": "Nicht erreichbar",
           "unresponsive_description": "Diese Einrichtung antwortet nicht.",
           "inactive": "Inaktiv",
-          "inactive_description": "Diese Einrichtung arbeitet nicht mehr mit der Organisation zusammen.",
-          "incontact_description": "Diese Einrichtung ist in Kontakt mit der Organisation.",
+          "inactive_description": "Diese Einrichtung arbeitet nicht mehr mit uns zusammen.",
+          "incontact_description": "Diese Einrichtung ist in Kontakt mit uns.",
           "triedToContact_description": "Es wurde versucht, diese Einrichtung zu kontaktieren."
         },
         "optionsVolSearch": {
@@ -1687,13 +1687,13 @@
         }
       },
       "organisationDetails": {
-        "title": "Details zur Organisation",
+        "title": "Details zur Einrichtung",
         "ngoTitle": "Einrichtungsname",
         "edit": "Bearbeiten",
         "about": "Über uns",
         "website": "Webseite",
         "address": "Adresse",
-        "organisationType": "Art der Organisation",
+        "organisationType": "Art der Einrichtung",
         "operator": "Träger",
         "services": "Leistungen",
         "clientLanguages": "Sprachen des*der Klienten*in",
@@ -1703,7 +1703,7 @@
         "sharesVolunteersHint": "Andere Einrichtungen, die ebenfalls teilen, sehen die Ehrenamtlichen Eurer Einrichtung und können sie für ihre Einsätze vorschlagen.",
         "cancel": "Abbrechen",
         "saveChanges": "Änderungen speichern",
-        "saveSuccess": "Organisationsdetails erfolgreich aktualisiert",
+        "saveSuccess": "Details zur Einrichtung erfolgreich aktualisiert",
         "validation": {
           "required": "Dieses Feld ist erforderlich",
           "websiteInvalid": "Webseite muss mit http:// oder https:// beginnen",
@@ -1795,7 +1795,7 @@
         "remove": "Entfernen",
         "removeAria": "Träger-Zugang ({{role}}) für {{name}} entfernen",
         "removeConfirmTitle": "Träger-Zugang entfernen?",
-        "removeConfirmMessage": "Möchtest Du den Träger-Zugang ({{role}}) für {{name}} entfernen? Das Einrichtungs-Konto bleibt bestehen.",
+        "removeConfirmMessage": "Möchtest Du den Träger-Zugang ({{role}}) für {{name}} entfernen? Das Einrichtungskonto bleibt bestehen.",
         "removeSuccess": "Träger-Zugang erfolgreich entfernt",
         "errors": {
           "emailRequired": "E-Mail ist erforderlich",
@@ -2128,7 +2128,7 @@
         "titlePlaceholder": "Titel",
         "titleHelper": "z.B. \"Begleitung zur Augenklinik\", \"Basteln & Malen\"",
         "hostLabel": "Veranstaltet von (optional)",
-        "hostPlaceholder": "z. B. Need4Deed oder Name der Organisation",
+        "hostPlaceholder": "z. B. Need4Deed oder Name der Einrichtung",
         "descriptionLabel": "Beschreibung",
         "descriptionPlaceholder": "Eine kurze Beschreibung der Veranstaltung",
         "descriptionHelper": "Maximal {{max}} Zeichen",
@@ -2188,17 +2188,17 @@
         "ngo": "Einrichtung"
       },
       "contactSection": "Kontaktdaten",
-      "agentSection": "Eure Organisation",
+      "agentSection": "Eure Einrichtung",
       "submit": "Einsatz erstellen",
-      "addressMissing": "Im Profil Eurer Organisation fehlt noch die Postleitzahl, daher kann dieser Einsatz nicht erstellt werden. Eure Eingaben hier bleiben erhalten.",
-      "addressMissingLink": "Adresse im Organisationsprofil ergänzen (öffnet in neuem Tab)",
+      "addressMissing": "Im Profil Eurer Einrichtung fehlt noch die Postleitzahl, daher kann dieser Einsatz nicht erstellt werden. Eure Eingaben hier bleiben erhalten.",
+      "addressMissingLink": "Adresse im Einrichtungsprofil ergänzen (öffnet in neuem Tab)",
       "agentUnavailable": "Diese Einrichtung konnte nicht geladen werden. Bitte erneut oder eine andere auswählen.",
       "agentInactive": "Diese Einrichtung ist inaktiv, daher kann kein Einsatz für sie erstellt werden."
     },
     "admin": {
       "title": "Admin",
       "domains": {
-        "helper": "Personen mit einer E-Mail-Adresse dieser Domains können sich als NGO registrieren.",
+        "helper": "Personen mit einer E-Mail-Adresse dieser Domains können sich als Einrichtung registrieren.",
         "placeholder": "example.org",
         "add": "Hinzufügen",
         "duplicate": "Diese Domain ist bereits vertrauenswürdig.",
@@ -2209,7 +2209,7 @@
         "remove": "Entfernen",
         "removeAria": "{{domain}} entfernen",
         "removeTitle": "Domain entfernen?",
-        "removeMessage": "Personen mit einer E-Mail-Adresse auf {{domain}} können sich dann nicht mehr als NGO registrieren, außer die NGO hat bereits eine Kontaktperson mit dieser Domain."
+        "removeMessage": "Personen mit einer E-Mail-Adresse auf {{domain}} können sich dann nicht mehr als Einrichtung registrieren, außer die Einrichtung hat bereits eine Kontaktperson mit dieser Domain."
       },
       "stats": {
         "metricLabel": "Kennzahl",
@@ -2356,19 +2356,19 @@
       "nav": {
         "domains": "Domains",
         "stats": "Statistiken",
-        "ngoVolunteers": "Ehrenamtliche der NGOs",
+        "ngoVolunteers": "Ehrenamtliche der Einrichtungen",
         "accounts": "Konten",
         "emailTemplates": "E-Mail-Vorlagen",
         "groups": "Gruppen"
       },
       "ngoVolunteers": {
-        "helper": "Wähle eine NGO, um ihren Ehrenamtlichen einen Registrierungslink zu geben oder ihre bestehenden Ehrenamtlichen zu importieren.",
-        "search": "NGOs suchen",
-        "noResults": "Keine NGO gefunden",
-        "change": "NGO ändern",
+        "helper": "Wähle eine Einrichtung, um ihren Ehrenamtlichen einen Registrierungslink zu geben oder ihre bestehenden Ehrenamtlichen zu importieren.",
+        "search": "Einrichtungen suchen",
+        "noResults": "Keine Einrichtung gefunden",
+        "change": "Einrichtung ändern",
         "link": {
           "title": "Registrierungslink",
-          "helper": "Ehrenamtliche, die sich über diesen Link registrieren, gehören zur NGO. Ein Link gilt 90 Tage; ein neuer Link hebt ältere nicht auf. Wird die NGO inaktiv gesetzt, funktionieren alle ihre Links nicht mehr.",
+          "helper": "Ehrenamtliche, die sich über diesen Link registrieren, gehören zur Einrichtung. Ein Link gilt 90 Tage; ein neuer Link hebt ältere nicht auf. Wird die Einrichtung inaktiv gesetzt, funktionieren alle ihre Links nicht mehr.",
           "create": "Link erstellen",
           "copy": "Link kopieren",
           "copied": "Link kopiert",
@@ -2439,7 +2439,7 @@
         }
       },
       "accounts": {
-        "helper": "Konten von Koordinator*innen, NGOs und Admins. Hier lassen sich Namen ändern, Rollen wechseln, Passwort-Resets senden und Konten deaktivieren oder löschen.",
+        "helper": "Konten von Koordinator*innen, Einrichtungen und Admins. Hier lassen sich Namen ändern, Rollen wechseln, Passwort-Resets senden und Konten deaktivieren oder löschen.",
         "role": "Rolle",
         "search": "Nach Name suchen",
         "loadError": "Konten konnten nicht geladen werden.",
@@ -2464,7 +2464,7 @@
           "openAria": "Konto von {{email}} verwalten",
           "title": "Konto verwalten",
           "role": "Rolle",
-          "ngoRole": "NGO-Konto: Die Rolle lässt sich hier nicht ändern.",
+          "ngoRole": "Einrichtungskonto: Die Rolle lässt sich hier nicht ändern.",
           "saveRole": "Rolle speichern",
           "roleSaved": "Rolle gespeichert. Die Person muss sich neu anmelden.",
           "password": "Passwort",
@@ -2483,9 +2483,9 @@
         "errors": {
           "self": "Das geht nicht mit Deinem eigenen Konto.",
           "lastAdmin": "Das letzte aktive Admin-Konto muss ein aktives Admin-Konto bleiben.",
-          "notManageable": "Admins verwalten nur Konten von Koordinator*innen, NGOs und Admins.",
+          "notManageable": "Admins verwalten nur Konten von Koordinator*innen, Einrichtungen und Admins.",
           "volunteerProfile": "Diese Person hat auch ein Ehrenamtsprofil. Lösche zuerst das Ehrenamtsprofil, dann dieses Konto.",
-          "roleNotAssignable": "NGO-Konten können nicht zu einer Mitarbeiterrolle wechseln.",
+          "roleNotAssignable": "Einrichtungskonten können nicht zu einer Mitarbeiterrolle wechseln.",
           "erased": "Dieses Konto wurde gelöscht.",
           "notDeactivated": "Dieses Konto ist nicht deaktiviert.",
           "notVerified": "Dieses Konto ist noch nicht bestätigt.",
@@ -2503,7 +2503,7 @@
         }
       },
       "groups": {
-        "helper": "Gruppen für Organisationen mit eigenen Ehrenamtlichen erstellen und verwalten – für einen Träger oder eine einzelne Einrichtung.",
+        "helper": "Gruppen für Einrichtungen mit eigenen Ehrenamtlichen erstellen und verwalten – für einen Träger oder eine einzelne Einrichtung.",
         "create": "Gruppe erstellen",
         "loadError": "Gruppen konnten nicht geladen werden. Bitte lade die Seite neu.",
         "empty": "Noch keine Gruppen.",
@@ -2650,10 +2650,10 @@
           "blocks": [
             {
               "steps": [
-                "Öffne need4deed.org/de/login und klick auf „NGO-Konto erstellen“.",
+                "Öffne need4deed.org/de/login und klick auf „Einrichtungskonto erstellen“.",
                 "Gib Name, E-Mail, Passwort und Telefonnummer ein.",
                 "Bestätige Datenschutz, Richtlinien und die ehrenamtliche Vereinbarung und klick auf „Weiter“.",
-                "Ergänze die Daten Deiner Organisation.",
+                "Ergänze die Daten Deiner Einrichtung.",
                 "Klick auf den Bestätigungslink in der E-Mail.",
                 "Gib den Standort ein (Straße, Hausnummer, PLZ, Bezirk) und ordne Deine Einrichtung zu."
               ]
@@ -2796,7 +2796,7 @@
             {
               "list": [
                 "Ein Feld ist rot markiert: füll es aus. Pflicht sind Titel, Art, Beschreibung, Sprachen, Zeitplan oder Datum, Aktivitäten und Fähigkeiten.",
-                "„Im Profil Eurer Organisation fehlt noch die Postleitzahl“: klick auf den Link in der Meldung, ergänz die Adresse im Profil und komm zurück. Deine Eingaben bleiben erhalten.",
+                "„Im Profil Eurer Einrichtung fehlt noch die Postleitzahl“: klick auf den Link in der Meldung, ergänz die Adresse im Profil und komm zurück. Deine Eingaben bleiben erhalten.",
                 "„Diese Einrichtung ist inaktiv“: schreib uns, wir schalten sie wieder frei.",
                 "Termin zu früh (Begleitung): wähl ein Datum mindestens 7 Werktage ab heute. Ist es dringender, schreib uns."
               ]
@@ -3515,22 +3515,22 @@
   },
   "aboutus": {
     "aboutusHeading": "Über uns",
-    "aboutusPlatform": "Das Dashboard ist mehr als eine Datenbank, die eine Organisation selbst befüllt. Organisationen können ihre eigenen Ehrenamtlichen getrennt auf der Plattform verwalten und trotzdem Ehrenamtliche aus unserem Pool sehen. Wenn sie möchten, können sie ihre Ehrenamtlichen auch mit anderen Organisationen teilen und Kontaktdaten einzeln weitergeben, nur mit Einverständnis der Ehrenamtlichen.",
+    "aboutusPlatform": "Das Dashboard ist mehr als eine Datenbank, die eine Einrichtung selbst befüllt. Einrichtungen können ihre eigenen Ehrenamtlichen getrennt auf der Plattform verwalten und trotzdem Ehrenamtliche aus unserem Pool sehen. Wenn sie möchten, können sie ihre Ehrenamtlichen auch mit anderen Einrichtungen teilen und Kontaktdaten einzeln weitergeben, nur mit Einverständnis der Ehrenamtlichen.",
     "whatWeDo": {
       "heading": "Was wir tun",
-      "paragraph1": "Die Unterkünfte und die Organisationen, die Geflüchtete unterstützen, sagen uns, was ihre Bewohner*innen brauchen. Wir suchen passende Ehrenamtliche aus unserem Pool und stellen den Kontakt her. Die Unterstützung hat zwei Hauptformen.",
+      "paragraph1": "Die Unterkünfte und die Einrichtungen, die Geflüchtete unterstützen, sagen uns, was ihre Bewohner*innen brauchen. Wir suchen passende Ehrenamtliche aus unserem Pool und stellen den Kontakt her. Die Unterstützung hat zwei Hauptformen.",
       "paragraph2": "Regelmäßiges Engagement umfasst alles, was einen Ort zu einer Gemeinschaft macht: Kinderbetreuung, Sprachcafés, Nachhilfe, Sport, Hilfe bei Formularen, Übersetzung in der Unterkunft und vieles mehr. Begleitung zu Terminen heißt, jemanden zur Ärztin, zum Amt, zur Schule oder zur Wohnungsbesichtigung zu begleiten, damit ein Termin nie an der Sprache scheitert.",
       "paragraph3": "Hinter jeder Vermittlung steht ein bewusster Match. Die Person spricht die richtige Sprache, bis hin zu Farsi oder Dari oder dem passenden arabischen Dialekt, wohnt nah genug, um wirklich zu kommen, hat Zeit, wenn sie gebraucht wird, und möchte genau diese Art von Engagement. Unsere Koordinator*innen stellen den Match her, und die Plattform hält alles auf Deutsch und Englisch fest, damit alle Beteiligten den Überblick behalten."
     },
     "different": {
       "heading": "Was uns unterscheidet",
-      "intro": "Es gibt viele Tools, mit denen Organisationen ihre vorhandenen Ehrenamtlichen verwalten. Need4Deed kann das auch und hilft zusätzlich bei der schwierigeren Aufgabe: überhaupt erst die richtige Person zu finden, für eine bestimmte und anspruchsvolle Art von Engagement.",
-      "point1": "Ein Pool von Ehrenamtlichen, die schon da und bereit sind, neben den eigenen Ehrenamtlichen einer Organisation.",
-      "point2": "Teilen von Ehrenamtlichen zwischen Organisationen, Kontakt für Kontakt und nur mit Einverständnis der Ehrenamtlichen.",
+      "intro": "Es gibt viele Tools, mit denen Einrichtungen ihre vorhandenen Ehrenamtlichen verwalten. Need4Deed kann das auch und hilft zusätzlich bei der schwierigeren Aufgabe: überhaupt erst die richtige Person zu finden, für eine bestimmte und anspruchsvolle Art von Engagement.",
+      "point1": "Ein Pool von Ehrenamtlichen, die schon da und bereit sind, neben den eigenen Ehrenamtlichen einer Einrichtung.",
+      "point2": "Teilen von Ehrenamtlichen zwischen Einrichtungen, Kontakt für Kontakt und nur mit Einverständnis der Ehrenamtlichen.",
       "point3": "Matching nach Sprache, Dialekt, Wohnort, Verfügbarkeit und Tätigkeit: den Details, die entscheiden, ob Unterstützung wirklich ankommt.",
       "point4": "Echtes Wissen darüber, wie Unterkünfte für Geflüchtete funktionieren, von den verschiedenen Unterkunftsarten bis zu den Regeln bei Begleitungen.",
       "point5": "Eine zweisprachige Plattform, damit Geflüchtete, Ehrenamtliche und Mitarbeitende sie in einer Sprache nutzen können, die sie verstehen.",
-      "outro": "Und für die Organisationen, mit denen wir arbeiten, ist es kostenlos."
+      "outro": "Und für die Einrichtungen, mit denen wir arbeiten, ist es kostenlos."
     },
     "values": {
       "valuesHeading": "Unsere Werte",
@@ -3547,13 +3547,13 @@
     },
     "whoFor": {
       "heading": "Für wen",
-      "paragraph1": "Wir arbeiten mit Unterkünften, NGOs und Sozialteams, die Geflüchtete in ganz Berlin unterstützen, und mit Ehrenamtlichen, viele davon mehrsprachig, viele mit eigener Migrationserfahrung, die ihre Zeit schenken. Wenn Du eine Unterkunft oder Organisation leitest und Deine Bewohner*innen Unterstützung brauchen, oder wenn Du Dich engagieren möchtest, bist Du hier richtig.",
+      "paragraph1": "Wir arbeiten mit Unterkünften, Einrichtungen und Sozialteams, die Geflüchtete in ganz Berlin unterstützen, und mit Ehrenamtlichen, viele davon mehrsprachig, viele mit eigener Migrationserfahrung, die ihre Zeit schenken. Wenn Du eine Unterkunft oder Einrichtung leitest und Deine Bewohner*innen Unterstützung brauchen, oder wenn Du Dich engagieren möchtest, bist Du hier richtig.",
       "paragraph2": "Hinter allem steht eine einfache Überzeugung: In einem neuen Land anzukommen ist schwer genug, und niemand sollte einen Arzttermin, ein Formular oder den ersten Winter allein bewältigen müssen. Need4Deed gibt es, damit das niemand muss."
     },
     "history": {
       "heading": "Unsere Geschichte",
       "paragraph1": "Alles begann mit Berlin Arrival Support, einem Zusammenschluss von Ehrenamtlichen aus der Zivilgesellschaft, organisiert über eine Telegram-Gruppe. Als im Februar 2022 Geflüchtete aus der Ukraine in Berlin ankamen, wuchs er schnell auf Hunderte Ehrenamtliche, die Tausende Menschen an mehreren Berliner Bahnhöfen empfingen, vor allem am Hauptbahnhof, am Zentralen Omnibusbahnhof (ZOB) und am Südkreuz, und ihnen mit Unterkunft, oft bei privaten Gastgeber*innen, mit Essen, Übersetzung, Tickets, der Weiterreise und erster Orientierung halfen.",
-      "paragraph2": "2023 entstand BEVOS (Berlin Volunteer Support), um die Ehrenamtlichen selbst zu unterstützen: mit Schulungen zu Themen wie Asylrecht und mentaler Gesundheit, mit Vernetzung zwischen den Berliner Willkommensinitiativen, mit Beratung gegen Überlastung und mit der Vermittlung geschulter Ehrenamtlicher in Sprachcafés, Übersetzung und Begleitungen zu Terminen. Aus BEVOS ist Need4Deed entstanden, die Plattform, die heute Ehrenamtliche mit Unterkünften und Organisationen in ganz Berlin zusammenbringt.",
+      "paragraph2": "2023 entstand BEVOS (Berlin Volunteer Support), um die Ehrenamtlichen selbst zu unterstützen: mit Schulungen zu Themen wie Asylrecht und mentaler Gesundheit, mit Vernetzung zwischen den Berliner Willkommensinitiativen, mit Beratung gegen Überlastung und mit der Vermittlung geschulter Ehrenamtlicher in Sprachcafés, Übersetzung und Begleitungen zu Terminen. Aus BEVOS ist Need4Deed entstanden, die Plattform, die heute Ehrenamtliche mit Unterkünften und Einrichtungen in ganz Berlin zusammenbringt.",
       "paragraph3": "Viele Menschen haben Need4Deed auf diesem Weg geprägt, darunter Arsenii, Nadav, Szymon, Arturas, Kenza, Mohammad, Elena, Sedona, Manar, Darrell, Onur, Darya und viele weitere Ehrenamtliche.",
       "arrivalImageAlt": "Ein Ehrenamtlicher von Berlin Arrival Support mit Funkgerät vor einem Welcome-Center-Banner",
       "footballImageAlt": "Ein Need4Deed-Fußballnachmittag mit Kindern auf einem Sportplatz"
@@ -3563,11 +3563,11 @@
       "bevos": "BEVOS wurde aus dem Europäischen Sozialfonds (ESF) gefördert.",
       "need4deed": "Need4Deed wurde aus dem Asyl-, Migrations- und Integrationsfonds (AMIF) der Europäischen Union gefördert."
     },
-    "forOrganizations": "Für Organisationen",
+    "forOrganizations": "Für Einrichtungen",
     "intro": "Need4Deed ist ein strukturelles Projekt: Mit eigenen, einzigartigen Werkzeugen vernetzen und stärken wir kleine Ehrenamtsprojekte, die Geflüchtete unterstützen.",
     "offline": {
       "heading": "Vermittlung, Vernetzung, Workshops und Events",
-      "paragraph": "Über die Vermittlung hinaus bringen wir Menschen zusammen: Wir vernetzen Organisationen und Willkommensinitiativen untereinander, bieten Workshops für Ehrenamtliche und Koordinator*innen an und organisieren Community-Events."
+      "paragraph": "Über die Vermittlung hinaus bringen wir Menschen zusammen: Wir vernetzen Einrichtungen und Willkommensinitiativen untereinander, bieten Workshops für Ehrenamtliche und Koordinator*innen an und organisieren Community-Events."
     },
     "dashboard": {
       "heading": "Das Need4Deed-Dashboard",
@@ -3597,7 +3597,7 @@
       },
       "suggestions": {
         "question": "Wie funktionieren Vorschläge und Vermittlungen?",
-        "answer": "Wenn ein Einsatz zu Dir passt, schlagen wir ihn Dir vor. Kommt die Vermittlung zustande, bekommt Ihr beide, Du und die Organisation, eine Vorstellungs-E-Mail mit den Kontaktdaten, und die Organisation lädt Dich zu einem ersten Treffen ein."
+        "answer": "Wenn ein Einsatz zu Dir passt, schlagen wir ihn Dir vor. Kommt die Vermittlung zustande, bekommt Ihr beide, Du und die Einrichtung, eine Vorstellungs-E-Mail mit den Kontaktdaten, und die Einrichtung lädt Dich zu einem ersten Treffen ein."
       },
       "time": {
         "question": "Wie viel Zeit brauche ich?",
@@ -3631,11 +3631,11 @@
       }
     },
     "organisations": {
-      "heading": "Für Organisationen",
+      "heading": "Für Einrichtungen",
       "register": {
-        "question": "Wie registriert sich unsere Organisation?",
-        "answer": "Registriere Deine Organisation und trage ihre Adresse mit Postleitzahl ein: Du brauchst sie, um Anfragen zu erstellen.",
-        "link": "Organisation registrieren"
+        "question": "Wie registriert sich unsere Einrichtung?",
+        "answer": "Registriere Deine Einrichtung und trage ihre Adresse mit Postleitzahl ein: Du brauchst sie, um Anfragen zu erstellen.",
+        "link": "Einrichtung registrieren"
       },
       "request": {
         "question": "Wie fragen wir Ehrenamtliche an?",
@@ -3651,7 +3651,7 @@
       },
       "ownVolunteers": {
         "question": "Können wir unsere eigenen Ehrenamtlichen verwalten?",
-        "answer": "Ja. Du verwaltest Deine eigenen Ehrenamtlichen auf der Plattform und siehst trotzdem Ehrenamtliche aus unserem Pool. Wenn Du möchtest, kannst Du Deine Ehrenamtlichen auch mit anderen Organisationen teilen, Kontakt für Kontakt und nur mit Einverständnis der Ehrenamtlichen."
+        "answer": "Ja. Du verwaltest Deine eigenen Ehrenamtlichen auf der Plattform und siehst trotzdem Ehrenamtliche aus unserem Pool. Wenn Du möchtest, kannst Du Deine Ehrenamtlichen auch mit anderen Einrichtungen teilen, Kontakt für Kontakt und nur mit Einverständnis der Ehrenamtlichen."
       },
       "dashboard": {
         "question": "Was können wir sonst im Dashboard machen?",
@@ -3659,12 +3659,12 @@
       },
       "costs": {
         "question": "Was kostet das?",
-        "answer": "Need4Deed ist für die Organisationen, mit denen wir arbeiten, kostenlos."
+        "answer": "Need4Deed ist für die Einrichtungen, mit denen wir arbeiten, kostenlos."
       },
       "more": {
         "question": "Wo erfahren wir mehr?",
-        "answer": "Wie wir mit Organisationen zusammenarbeiten, Schritt für Schritt, und unsere Leitlinien findest Du auf der Seite für Organisationen.",
-        "link": "Für Organisationen"
+        "answer": "Wie wir mit Einrichtungen zusammenarbeiten, Schritt für Schritt, und unsere Leitlinien findest Du auf der Seite für Einrichtungen.",
+        "link": "Für Einrichtungen"
       }
     }
   },
@@ -4164,7 +4164,7 @@
     "other": "Andere"
   },
   "agentRegistration": {
-    "title": "Deine Organisation registrieren",
+    "title": "Deine Einrichtung registrieren",
     "subtitle": "Erstell ein Konto, um Ehrenamtliche in Berlin zu finden.",
     "step": "Schritt",
     "next": "Weiter",
@@ -4179,8 +4179,8 @@
         "description": "Gib Deine Daten ein, um ein Login zu erstellen."
       },
       "orgInfo": {
-        "title": "Deine Organisation",
-        "description": "Erzähl uns von Deiner Organisation."
+        "title": "Deine Einrichtung",
+        "description": "Erzähl uns von Deiner Einrichtung."
       },
       "address": {
         "title": "Standort",
@@ -4203,7 +4203,7 @@
       "confirmPassword": "Passwort bestätigen",
       "phone": "Telefonnummer",
       "organizationName": "Einrichtung (GU/Projekt)",
-      "organizationType": "Art der Organisation",
+      "organizationType": "Art der Einrichtung",
       "selectOrganizationType": "Typ auswählen…",
       "about": "Über Deine Einrichtung",
       "aboutPlaceholder": "Beschreib kurz Deine Einrichtung und die Unterstützung, die Du anbietest.",
@@ -4221,9 +4221,9 @@
       "passwordTooShort": "Das Passwort muss mindestens 8 Zeichen lang sein",
       "passwordMismatch": "Die Passwörter stimmen nicht überein",
       "phoneTooShort": "Die Telefonnummer muss mindestens 7 Zeichen lang sein",
-      "emailDomainNotAllowed": "Diese E-Mail-Domain kennen wir noch nicht. Nutz die E-Mail-Adresse Deiner Organisation oder schreib uns an info@need4deed.org, dann schalten wir Deine Organisation frei.",
+      "emailDomainNotAllowed": "Diese E-Mail-Domain kennen wir noch nicht. Nutz die E-Mail-Adresse Deiner Einrichtung oder schreib uns an info@need4deed.org, dann schalten wir Deine Einrichtung frei.",
       "missingToken": "Dein Registrierungslink ist ungültig oder abgelaufen. Melde Dich an und fordere auf Deinem Profil einen neuen Link an.",
-      "invalidOrganizationEmail": "Es wurde eine ungültige Organisations-E-Mail-Adresse angegeben.",
+      "invalidOrganizationEmail": "Es wurde eine ungültige E-Mail-Adresse der Einrichtung angegeben.",
       "operatorListLoading": "Die Liste der Träger wird noch geladen. Bitte gleich noch einmal versuchen.",
       "operatorListUnavailable": "Die Liste der Träger konnte nicht geladen werden. Bitte später erneut versuchen oder das Feld leer lassen."
     },
@@ -4237,26 +4237,26 @@
     },
     "completion": {
       "title": "Konto-Einrichtung abschließen",
-      "subtitle": "Erzähl uns von Deiner Organisation.",
-      "emailConfirmed": "E-Mail bestätigt. Jetzt nur noch Deine Organisation vervollständigen.",
-      "matchesFound_one": "Wir haben {{count}} Organisation gefunden, die zu dieser Adresse passt. Wähl Deine aus oder erstell eine neue.",
-      "matchesFound_other": "Wir haben {{count}} Organisationen gefunden, die zu dieser Adresse passen. Wähl Deine aus oder erstell eine neue.",
+      "subtitle": "Erzähl uns von Deiner Einrichtung.",
+      "emailConfirmed": "E-Mail bestätigt. Jetzt nur noch Deine Einrichtung vervollständigen.",
+      "matchesFound_one": "Wir haben {{count}} Einrichtung gefunden, die zu dieser Adresse passt. Wähl Deine aus oder erstell eine neue.",
+      "matchesFound_other": "Wir haben {{count}} Einrichtungen gefunden, die zu dieser Adresse passen. Wähl Deine aus oder erstell eine neue.",
       "skip": "Manuell eingeben",
-      "addressTaken": "An dieser Adresse ist bereits eine Organisation registriert.",
+      "addressTaken": "An dieser Adresse ist bereits eine Einrichtung registriert.",
       "addressTakenNamed": "An dieser Adresse ist bereits „{{name}}“ registriert.",
-      "createAtSharedAddress": "Andere Organisation erstellen",
+      "createAtSharedAddress": "Andere Einrichtung erstellen",
       "editDetails": "Angaben ändern",
-      "joinInstead": "Organisation beitreten",
+      "joinInstead": "Einrichtung beitreten",
       "requestToJoin": "Beitritt anfragen",
-      "joinTitle": "Einer bestehenden Organisation beitreten",
+      "joinTitle": "Einer bestehenden Einrichtung beitreten",
       "joiningOrg": "Du beantragst den Beitritt zu {{name}}.",
-      "joiningUnnamedOrg": "Du beantragst den Beitritt zu der Organisation, die an dieser Adresse registriert ist.",
-      "unnamedMatch": "Eine an dieser Adresse registrierte Organisation",
-      "joinDescription": "Wenn Deine Arbeits-E-Mail zu dieser Organisation passt, erhältst Du sofort Zugriff; andernfalls prüft ein Administrator Deine Anfrage.",
-      "createInstead": "Andere Organisation erstellen"
+      "joiningUnnamedOrg": "Du beantragst den Beitritt zu der Einrichtung, die an dieser Adresse registriert ist.",
+      "unnamedMatch": "Eine an dieser Adresse registrierte Einrichtung",
+      "joinDescription": "Wenn Deine Arbeits-E-Mail zu dieser Einrichtung passt, erhältst Du sofort Zugriff; andernfalls prüft ein Administrator Deine Anfrage.",
+      "createInstead": "Andere Einrichtung erstellen"
     },
     "domain": {
-      "title": "Deine Organisation",
+      "title": "Deine Einrichtung",
       "description": "Wähl Deinen Träger und dann Deine Einrichtung. Ist sie nicht dabei, legst Du sie im nächsten Schritt an.",
       "traegerLabel": "Träger",
       "noTraeger": "Kein Träger",
@@ -4267,14 +4267,14 @@
     },
     "completed": {
       "title": "Deine Registrierung ist bereits abgeschlossen",
-      "description": "Du musst Deine Organisation nicht noch einmal registrieren.",
+      "description": "Du musst Deine Einrichtung nicht noch einmal registrieren.",
       "namedDescription": "Deine Registrierung für {{name}} ist bereits abgeschlossen.",
       "continue": "Weiter zu Deinem Konto",
       "checking": "Deine Registrierung wird geprüft…"
     },
     "pending": {
       "title": "Beitrittsanfrage gesendet",
-      "description": "Ein Administrator prüft Deine Anfrage, dieser Organisation beizutreten. Nach der Freigabe erhältst Du Zugriff."
+      "description": "Ein Administrator prüft Deine Anfrage, dieser Einrichtung beizutreten. Nach der Freigabe erhältst Du Zugriff."
     }
   },
   "volunteerRegistration": {
@@ -4407,9 +4407,9 @@
       "title": "Prüfe Deine E-Mail",
       "description": "Wir haben einen Bestätigungslink an Deine E-Mail-Adresse gesendet. Klicke darauf, um die Einrichtung Deines Kontos fortzusetzen."
     },
-    "ngoLinkNotice": "Du registrierst Dich über den Link einer NGO: Dein neues Konto gehört dann zu dieser NGO.",
-    "ngoLinkExpired": "Dieser Registrierungslink ist nicht mehr gültig. Bitte frag die NGO nach einem neuen Link.",
-    "ngoLinkSignedIn": "Du bist bereits angemeldet. Registrierungslinks von NGOs gelten nur für neue Konten.",
+    "ngoLinkNotice": "Du registrierst Dich über den Link einer Einrichtung: Dein neues Konto gehört dann zu dieser Einrichtung.",
+    "ngoLinkExpired": "Dieser Registrierungslink ist nicht mehr gültig. Bitte frag die Einrichtung nach einem neuen Link.",
+    "ngoLinkSignedIn": "Du bist bereits angemeldet. Registrierungslinks von Einrichtungen gelten nur für neue Konten.",
     "toDashboard": "Zum Dashboard"
   },
   "formInput": {
@@ -4479,14 +4479,14 @@
     "para": "Wir aktualisieren gerade die Einsätze. Dies kann einige Zeit dauern. Wir empfehlen, die Seite später am Tag erneut zu aktualisieren. Wenn Du Fragen hast, wende Dich bitte an volunteer@need4deed.org"
   },
   "forOrganizationsPage": {
-    "heading": "Für Organisationen",
+    "heading": "Für Einrichtungen",
     "intro": "Für Einrichtungen, die Geflüchtete in Berlin unterstützen: Finde Ehrenamtliche für Deine Einrichtung und verwalte Deine eigenen, an einem Ort und kostenlos.",
     "stepsHeading": "Teil 1: Vermittlung",
     "stepsIntro": "Finde Ehrenamtliche, selbst oder mit unserer Hilfe.",
     "steps": {
       "request": {
         "title": "Einsatz erstellen",
-        "body": "Registriere Deine Organisation und veröffentliche ein regelmäßiges Engagement, eine Begleitung oder ein Event. Begleitungen fragst Du bitte mindestens 7 Werktage vor dem Termin an."
+        "body": "Registriere Deine Einrichtung und veröffentliche ein regelmäßiges Engagement, eine Begleitung oder ein Event. Begleitungen fragst Du bitte mindestens 7 Werktage vor dem Termin an."
       },
       "search": {
         "title": "Selbst suchen",
@@ -4515,11 +4515,11 @@
     },
     "goodToKnow": {
       "heading": "Gut zu wissen",
-      "free": "Need4Deed ist für die Organisationen, mit denen wir arbeiten, kostenlos.",
+      "free": "Need4Deed ist für die Einrichtungen, mit denen wir arbeiten, kostenlos.",
       "register": "Noch nicht registriert?",
-      "registerLink": "Registriere Deine Organisation",
+      "registerLink": "Registriere Deine Einrichtung",
       "guidelines": "Die Regeln für die Zusammenarbeit findest Du in unseren",
-      "guidelinesLink": "Leitlinien für Organisationen",
+      "guidelinesLink": "Leitlinien für Einrichtungen",
       "contact": "Fragen? Schreib uns an"
     },
     "dashboard": {
@@ -4629,14 +4629,14 @@
   },
   "openSource": {
     "heading": "Open-Source-Dashboard für die Unterstützung von Geflüchteten",
-    "tagline": "Wir verbinden Ehrenamtliche, NGOs und echte Bedarfe von Geflüchteten durch Open-Source-Zusammenarbeit.",
+    "tagline": "Wir verbinden Ehrenamtliche, Einrichtungen und echte Bedarfe von Geflüchteten durch Open-Source-Zusammenarbeit.",
     "why": {
       "title": "Warum?",
-      "body": "Ehrenamtliche mit der Unterstützung von Geflüchteten zu verbinden und ihr Engagement zu organisieren, bringt ganz eigene Herausforderungen und Bedarfe mit sich, für NGOs, die Geflüchtete unterstützen, und für Ehrenamtliche."
+      "body": "Ehrenamtliche mit der Unterstützung von Geflüchteten zu verbinden und ihr Engagement zu organisieren, bringt ganz eigene Herausforderungen und Bedarfe mit sich, für Einrichtungen, die Geflüchtete unterstützen, und für Ehrenamtliche."
     },
     "what": {
       "title": "Was?",
-      "body": "Die Need4Deed-Community entwickelt ein kostenloses Dashboard, das Ehrenamtliche, NGOs und die Bedarfe von Geflüchteten besser zusammenbringt."
+      "body": "Die Need4Deed-Community entwickelt ein kostenloses Dashboard, das Ehrenamtliche, Einrichtungen und die Bedarfe von Geflüchteten besser zusammenbringt."
     },
     "who": {
       "title": "Wer?",
