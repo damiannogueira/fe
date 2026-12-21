@@ -27,10 +27,4 @@ export const FormActions = styled.div`
   flex-direction: row;
   justify-content: flex-end;
   align-items: center;
-
-  @media (max-width: 480px) {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--spacing-12);
-  }
 `;
