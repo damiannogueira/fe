@@ -530,7 +530,8 @@
     },
     "emailNote": {
       "label": "Text zur E-Mail hinzufügen (optional)",
-      "placeholder": "Dieser Text wird der E-Mail hinzugefügt."
+      "placeholderSuggest": "Die ehrenamtliche Person bekommt diesen Text mit der E-Mail.",
+      "placeholderMatch": "Die Einrichtung und die ehrenamtliche Person bekommen diesen Text beide mit der E-Mail."
     },
     "common": {
       "csvExport": "CSV exportieren",

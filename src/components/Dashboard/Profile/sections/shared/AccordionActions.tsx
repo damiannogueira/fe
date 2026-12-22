@@ -136,7 +136,7 @@ const MatchWithEmailNote = ({ onMatch, emailNote, onNotAMatch }: MatchWithEmailN
 
   return (
     <MatchActions>
-      <EmailNoteField value={emailNote.value} onChange={emailNote.onChange} disabled={isMatching} />
+      <EmailNoteField action="match" value={emailNote.value} onChange={emailNote.onChange} disabled={isMatching} />
       <AccordionActions onNotAMatch={onNotAMatch} onMatch={handleMatch} matchDisabled={isMatching} />
     </MatchActions>
   );
