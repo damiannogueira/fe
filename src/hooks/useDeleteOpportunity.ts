@@ -1,13 +1,24 @@
 import { apiPathOpportunity } from "@/config/constants";
 import { useMutationQuery } from "@/hooks";
-import { Id } from "need4deed-sdk";
+import { ApiOpportunityDeleteOutcome, ApiOpportunityDeleteResult, Id } from "need4deed-sdk";
+import { useTranslation } from "react-i18next";
+import { toast } from "react-toastify";
+
+const SUCCESS_MESSAGE: Record<ApiOpportunityDeleteOutcome, string> = {
+  deleted: "dashboard.opportunityProfile.dangerZone.deleteSuccess",
+  closed: "dashboard.opportunityProfile.dangerZone.closeSuccess",
+};
 
 export const useDeleteOpportunity = (opportunityId: Id, onSuccess?: () => void) => {
-  return useMutationQuery<unknown, { message: string }>({
+  const { t } = useTranslation();
+  return useMutationQuery<unknown, { data: ApiOpportunityDeleteResult }>({
     apiPath: `${apiPathOpportunity}/${opportunityId}`,
     method: "delete",
     queryKeyToInvalidate: ["opportunities"],
-    successMessage: "dashboard.opportunityProfile.dangerZone.deleteSuccess",
-    onSuccessCallback: onSuccess,
+    noToast: true,
+    onSuccessCallback: ({ data }) => {
+      toast.success(`${t(SUCCESS_MESSAGE[data.outcome])} 🎉`);
+      onSuccess?.();
+    },
   });
 };

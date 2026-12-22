@@ -1983,7 +1983,9 @@
         "transferButton": "An andere Einrichtung übertragen",
         "confirmTitle": "Diesen Einsatz löschen?",
         "confirmMessage": "Dadurch wird \"{{name}}\" dauerhaft gelöscht. Dies kann nicht rückgängig gemacht werden.",
-        "deleteSuccess": "Einsatz erfolgreich gelöscht"
+        "deleteSuccess": "Einsatz erfolgreich gelöscht",
+        "confirmCloseMessage": "Für \"{{name}}\" wurden schon Ehrenamtliche zugeordnet. Der Einsatz wird deshalb nicht gelöscht, sondern beendet und bleibt in ihrem Verlauf als vergangener Einsatz.",
+        "closeSuccess": "Einsatz beendet"
       },
       "opportunityAddress": {
         "notMyLocation": "Nicht mein Standort",
