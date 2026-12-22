@@ -14,7 +14,7 @@ export const useDeleteOpportunity = (opportunityId: Id, onSuccess?: () => void) 
   return useMutationQuery<unknown, { data: ApiOpportunityDeleteResult }>({
     apiPath: `${apiPathOpportunity}/${opportunityId}`,
     method: "delete",
-    queryKeyToInvalidate: ["opportunities"],
+    queryKeyToInvalidate: [["opportunities"], ["agent-opportunities"]],
     noToast: true,
     onSuccessCallback: ({ data }) => {
       toast.success(`${t(SUCCESS_MESSAGE[data.outcome])} 🎉`);

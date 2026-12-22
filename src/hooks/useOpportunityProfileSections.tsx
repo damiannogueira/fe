@@ -94,7 +94,7 @@ export const useOpportunityProfileSections = (opportunity: ApiOpportunityGet | u
 
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const { mutate: deleteMutate, isPending: isDeleting } = useDeleteOpportunity(opportunity?.id ?? 0, () => {
-    router.replace(ROUTES.opportunities(i18n.language));
+    router.replace(isAuthorized ? ROUTES.opportunities(i18n.language) : ROUTES.dashboard(i18n.language));
   });
 
   if (!opportunity) return null;
