@@ -1969,7 +1969,9 @@
         "transferButton": "Transfer to another NGO",
         "confirmTitle": "Delete this opportunity?",
         "confirmMessage": "This will permanently delete \"{{name}}\" and cannot be undone.",
-        "deleteSuccess": "Opportunity deleted successfully"
+        "deleteSuccess": "Opportunity deleted successfully",
+        "confirmCloseMessage": "Volunteers were matched to \"{{name}}\", so it will be closed instead of deleted. It stays as a past opportunity in their history.",
+        "closeSuccess": "Opportunity closed"
       },
       "opportunityAddress": {
         "notMyLocation": "Not my location",
