@@ -60,7 +60,7 @@ export default function BecomeVolunteer() {
     formState: { errors, isSubmitting, isSubmitSuccessful },
   } = useForm<VolunteerData>({
     resolver: zodResolver(createBecomeVolunteerSchema(t)),
-    mode: "onChange",
+    mode: "onTouched",
     defaultValues: {
       opportunityId: opportunity.id,
       name: "",
@@ -102,7 +102,6 @@ export default function BecomeVolunteer() {
         .filter(Boolean),
     ),
   ).join(", ");
-  const hasErrors = Object.keys(errors).length > 0;
 
   if (showErrorAnnouncement) {
     return <ErrorAnnouncement copies={somethingWrong} />;
@@ -164,7 +163,7 @@ export default function BecomeVolunteer() {
           name="languages"
           render={({ field, fieldState }) => (
             <fieldset ref={focusFirstControl(field.ref)}>
-              <div className={style["form-table-wrapper"]}>
+              <div className={`${style["form-table-wrapper"]} ${style["form-language-section"]}`}>
                 <h3>{t("form.becomeVolunteer.fields.languages.headerWithoutAsterick")}</h3>
                 <LanguageFields languages={field.value} onChange={field.onChange} t={t} />
               </div>
@@ -334,7 +333,7 @@ export default function BecomeVolunteer() {
           <button
             className="n4d-cta"
             type="submit"
-            disabled={hasErrors || isSubmitting || isSubmitSuccessful || (plz.blocksSubmit && plz.status !== "unknown")}
+            disabled={isSubmitting || isSubmitSuccessful || (plz.blocksSubmit && plz.status !== "unknown")}
           >
             {isSubmitting ? (
               "..."

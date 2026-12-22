@@ -1,4 +1,5 @@
 "use client";
+import { useId } from "react";
 import { Control, Controller, FieldValues, Path } from "react-hook-form";
 
 import FieldInfo from "./FieldInfo";
@@ -22,12 +23,14 @@ export default function SimpleInputField<T extends FieldValues>({
   inputType = "text",
   onFocus,
 }: Props<T>) {
+  const errorId = useId();
+
   return (
     <Controller
       control={control}
       name={name}
       render={({ field, fieldState }) => (
-        <>
+        <div className={style["simple-input-form-field"]}>
           {infoMsg && <i className={style["simple-input-form-info"]}>{infoMsg}</i>}
           <label htmlFor={name} className={style["form-form-field"]} onFocus={onFocus}>
             <span>{label}</span>
@@ -39,10 +42,14 @@ export default function SimpleInputField<T extends FieldValues>({
               onBlur={field.onBlur}
               onChange={(e) => field.onChange(e.target.value)}
               value={field.value ?? ""}
+              aria-invalid={fieldState.invalid || undefined}
+              aria-describedby={fieldState.error?.message ? errorId : undefined}
             />
-            <FieldInfo className={style["simple-input-form-error"]} error={fieldState.error?.message} />
           </label>
-        </>
+          {fieldState.error?.message && (
+            <FieldInfo id={errorId} className={style["simple-input-form-error"]} error={fieldState.error.message} />
+          )}
+        </div>
       )}
     />
   );

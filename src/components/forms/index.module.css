@@ -23,7 +23,12 @@
   width: 100%;
 }
 
+.form-languages-wrapper .form-form-field > span {
+  z-index: 1;
+}
+
 .form-languages-wrapper .form-form-field select {
+  width: 100%;
   box-sizing: border-box;
   height: var(--form-input-container-height);
   padding-block: 0;
@@ -71,13 +76,39 @@
   min-height: 1rem;
 }
 
+.simple-input-form-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.simple-input-form-field > .form-form-field {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0;
+}
+
+.simple-input-form-field > .form-form-field > span {
+  position: relative;
+  inset: auto;
+  align-self: flex-start;
+  margin-inline: 0.75rem;
+  /* Keep the existing 4px overlap with the input border as the caption wraps. */
+  margin-block-end: -0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.simple-input-form-field input {
+  box-sizing: border-box;
+  width: 100%;
+}
+
 .simple-input-form-error {
-  position: absolute;
-  bottom: 0;
+  overflow-wrap: anywhere;
 }
 
 .simple-input-form-info {
-  margin-block-end: -1.5rem;
+  margin-block-end: 1rem;
   margin-inline-start: 1.3rem;
 }
 
@@ -240,6 +271,11 @@
 .form-table-wrapper label {
   white-space: normal;
   overflow-wrap: anywhere;
+}
+
+.form-table-wrapper.form-language-section {
+  /* Floating labels extend above the first row. Horizontal scrolling clips them there. */
+  overflow: visible;
 }
 
 .form-table {

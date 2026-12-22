@@ -5,8 +5,13 @@ import { IncludeClassName } from "./types";
 
 interface Props extends IncludeClassName {
   error?: string;
+  id?: string;
 }
 
-export default function FieldInfo({ error, className }: Props) {
-  return <div className={classNames(style["form-error"], className)}>{error ? <em>{error}</em> : null}</div>;
+export default function FieldInfo({ error, className, id }: Props) {
+  return (
+    <div id={id} className={classNames(style["form-error"], className)}>
+      {error ? <em>{error}</em> : null}
+    </div>
+  );
 }
