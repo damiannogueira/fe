@@ -6,7 +6,7 @@ import ProfileLayout from "@/components/Dashboard/Profile/ProfileLayout";
 import { DashboardLayout } from "@/components/Layout";
 import { Paragraph } from "@/components/styled/text";
 import { useGetCurrentAgent } from "@/hooks/useGetCurrentAgent";
-import { apiPathAgentRegister } from "@/config/constants";
+import { apiPathAgentRegister, apiPathVolunteerRegisterLink } from "@/config/constants";
 import { useMutationQuery } from "@/hooks/useMutationQuery";
 import { UserRole } from "need4deed-sdk";
 import { useState } from "react";
@@ -41,18 +41,18 @@ const SetupPrompt = styled.div`
   gap: var(--spacing-16);
 `;
 
-const AgentNotSetUp = () => {
+const FinishSetup = ({ linkPath, messageKey }: { linkPath: string; messageKey: string }) => {
   const { t } = useTranslation();
   const [sent, setSent] = useState(false);
   const { mutate: sendLink, isPending } = useMutationQuery<undefined, unknown>({
-    apiPath: `${apiPathAgentRegister}/link`,
+    apiPath: linkPath,
     method: "post",
     onSuccessCallback: () => setSent(true),
   });
   return (
     <ProfileState>
       <SetupPrompt>
-        <Paragraph>{t(sent ? "dashboard.profile.setupLinkSent" : "dashboard.profile.notSetUp")}</Paragraph>
+        <Paragraph>{t(sent ? "dashboard.profile.setupLinkSent" : messageKey)}</Paragraph>
         {!sent && (
           <Button text={t("dashboard.profile.finishSetup")} onClick={() => sendLink(undefined)} disabled={isPending} />
         )}
@@ -74,16 +74,12 @@ export default function DashboardProfilePage() {
   }
 
   if (userRole === UserRole.VOLUNTEER && !volunteerId) {
-    return (
-      <ProfileState>
-        <Paragraph>{t("dashboard.profile.notVolProfSetUp")}</Paragraph>
-      </ProfileState>
-    );
+    return <FinishSetup linkPath={apiPathVolunteerRegisterLink} messageKey="dashboard.profile.notVolProfSetUp" />;
   }
 
   if (!agentId && agentIds.length === 0 && !volunteerId) {
     return userRole === UserRole.AGENT ? (
-      <AgentNotSetUp />
+      <FinishSetup linkPath={`${apiPathAgentRegister}/link`} messageKey="dashboard.profile.notSetUp" />
     ) : (
       <ProfileState>
         <Paragraph>{t("dashboard.profile.notSetUp")}</Paragraph>

@@ -1563,8 +1563,8 @@
     "profile": {
       "loading": "Profil wird geladen...",
       "notSetUp": "Dein Einrichtungsprofil ist noch nicht fertig.",
-      "finishSetup": "Einrichtung abschließen",
-      "setupLinkSent": "Wir haben Dir einen Link zum Abschließen der Einrichtung geschickt. Schau in Deine E-Mails.",
+      "finishSetup": "Konto fertig einrichten",
+      "setupLinkSent": "Wir haben Dir einen Link geschickt, mit dem Du Dein Konto fertig einrichtest. Schau in Deine E-Mails.",
       "notVolProfSetUp": "Dein Ehrenamtsprofil ist noch nicht eingerichtet: Bitte schließe die Registrierung ab.",
       "nextNgoProfile": "Nächstes Einrichtungsprofil",
       "prevNgoProfile": "Vorheriges Einrichtungsprofil",

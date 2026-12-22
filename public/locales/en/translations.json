@@ -1548,7 +1548,7 @@
     },
     "profile": {
       "loading": "Loading profile...",
-      "notVolProfSetUp": "Your volunteer profile is not set up yet — please complete registration.",
+      "notVolProfSetUp": "Your volunteer profile is not set up yet: please complete registration.",
       "notSetUp": "Your organisation profile isn't set up yet.",
       "finishSetup": "Finish setup",
       "setupLinkSent": "We've sent you a link to finish setting up. Check your email.",

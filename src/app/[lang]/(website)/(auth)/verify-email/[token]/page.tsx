@@ -47,6 +47,10 @@ export default function Page() {
             router.push(`${ROUTES.registerOrganizationComplete(lang)}?token=${encodeURIComponent(token)}`);
             return;
           }
+          if (searchParams.get("role") === "volunteer") {
+            router.push(`${ROUTES.registerVolunteerComplete(lang)}?token=${encodeURIComponent(token)}`);
+            return;
+          }
           goToLogin();
           return;
         }
