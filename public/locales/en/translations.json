@@ -522,7 +522,8 @@
     },
     "emailNote": {
       "label": "Add a note to the email (optional)",
-      "placeholder": "This text is added to the email."
+      "placeholderSuggest": "The volunteer gets this text in their email.",
+      "placeholderMatch": "The organisation and the volunteer both get this text in their email."
     },
     "common": {
       "csvExport": "Export CSV",

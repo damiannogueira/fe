@@ -32,7 +32,7 @@ export function SuggestDialog({ volunteerName, opportunityName, onCancel, onConf
       onConfirm={() => onConfirm(emailNote)}
       confirmDisabled={isPending}
     >
-      <EmailNoteField value={emailNote} onChange={setEmailNote} disabled={isPending} />
+      <EmailNoteField action="suggest" value={emailNote} onChange={setEmailNote} disabled={isPending} />
     </ConfirmationDialog>
   );
 }
