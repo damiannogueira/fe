@@ -3,7 +3,7 @@
 import { Env } from "@/types";
 import i18next from "i18next";
 import { Lang } from "need4deed-sdk";
-import { useMemo, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { I18nextProvider, initReactI18next } from "react-i18next";
 import deTranslation from "../../public/locales/de/translations.json";
 import enTranslation from "../../public/locales/en/translations.json";
@@ -24,15 +24,15 @@ interface I18nProviderProps {
 }
 
 export function I18nProvider({ children, initialLang }: I18nProviderProps) {
-  useMemo(() => {
-    if (i18next.language !== initialLang) {
-      i18next.changeLanguage(initialLang);
-    }
-  }, [initialLang]);
+  // Server renders run concurrently, so each gets its own instance; the browser keeps the global one for axios and toasts.
+  const [i18n] = useState(() =>
+    typeof window === "undefined" ? i18next.cloneInstance({ lng: initialLang }) : i18next,
+  );
+  if (i18n.language !== initialLang) i18n.changeLanguage(initialLang);
 
   useEffect(() => {
     document.documentElement.lang = initialLang;
   }, [initialLang]);
 
-  return <I18nextProvider i18n={i18next}>{children}</I18nextProvider>;
+  return <I18nextProvider i18n={i18n}>{children}</I18nextProvider>;
 }
