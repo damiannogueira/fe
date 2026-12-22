@@ -2561,6 +2561,14 @@
       "statusChangedFrom": "„{{title}}“: {{from}} → {{to}}",
       "imported": "{{entry}} (importiert, Datum ungefähr)"
     },
+    "opportunityActivityLog": {
+      "volunteer": "Ehrenamtliche*r #{{id}}",
+      "linked": "{{volunteer}} verknüpft",
+      "linkedAs": "{{volunteer}} verknüpft als {{status}}",
+      "removed": "{{volunteer}} entfernt (war {{from}})",
+      "statusChanged": "{{volunteer}}: Status geändert zu {{to}}",
+      "statusChangedFrom": "{{volunteer}}: {{from}} → {{to}}"
+    },
     "recommended": {
       "volunteersTitle": "Empfohlene Ehrenamtliche",
       "opportunitiesTitle": "Empfohlene Einsätze"

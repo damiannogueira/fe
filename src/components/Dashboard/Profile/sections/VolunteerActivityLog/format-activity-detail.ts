@@ -1,13 +1,11 @@
 import { TFunction } from "i18next";
-import { ApiOpportunityAuditLogGet, ApiVolunteerAuditLogGet, ApiVolunteerAuditLogMatch } from "need4deed-sdk";
+import { ApiVolunteerAuditLogGet } from "need4deed-sdk";
+
+export const matchStatusLabel = (t: TFunction) => (status: string) =>
+  t(`dashboard.volunteerProfile.opportunitiesSec.tabs.${status}`, { defaultValue: status });
 
 export function formatActivityDetail(
-  {
-    detail,
-    match,
-  }: Pick<ApiVolunteerAuditLogGet | ApiOpportunityAuditLogGet, "detail"> & {
-    match?: ApiVolunteerAuditLogMatch;
-  },
+  { detail, match }: Pick<ApiVolunteerAuditLogGet, "detail" | "match">,
   t: TFunction,
 ): string {
   const title = match?.opportunityTitle || (match?.opportunityId === undefined ? undefined : `#${match.opportunityId}`);
@@ -15,8 +13,7 @@ export function formatActivityDetail(
     return detail;
   }
 
-  const label = (status: string) =>
-    t(`dashboard.volunteerProfile.opportunitiesSec.tabs.${status}`, { defaultValue: status });
+  const label = matchStatusLabel(t);
 
   switch (match.kind) {
     case "linked": {

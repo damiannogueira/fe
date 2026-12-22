@@ -2547,6 +2547,14 @@
       "statusChangedFrom": "\"{{title}}\": {{from}} → {{to}}",
       "imported": "{{entry}} (imported, date approximate)"
     },
+    "opportunityActivityLog": {
+      "volunteer": "Volunteer #{{id}}",
+      "linked": "{{volunteer}} linked",
+      "linkedAs": "{{volunteer}} linked as {{status}}",
+      "removed": "{{volunteer}} removed (was {{from}})",
+      "statusChanged": "{{volunteer}}: status changed to {{to}}",
+      "statusChangedFrom": "{{volunteer}}: {{from}} → {{to}}"
+    },
     "recommended": {
       "volunteersTitle": "Recommended volunteers",
       "opportunitiesTitle": "Recommended opportunities"
